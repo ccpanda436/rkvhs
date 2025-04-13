@@ -62,7 +62,7 @@ def sample_token(logits: torch.Tensor, temperature=0.6, top_p=0.95, top_k=-1):
     return token
 
 class StaticEngine:
-    def __init__(self, model_name="deepseek-ai/DeepSeek-R1-Distill-Llama-8B", temperature=0.6, top_p=0.95, attn_mode="full", max_len=32000, batch_size=2):
+    def __init__(self, model_name="/tmp/zefan/models/DeepSeek-R1-Distill-Llama-8B", temperature=0.6, top_p=0.95, attn_mode="full", max_len=32000, batch_size=2):
         self.temperature = temperature
         self.top_p = top_p
         self.bsz = batch_size
@@ -217,11 +217,12 @@ class StaticEngine:
 
 def parse_args() -> Namespace:
     p = ArgumentParser()
-    p.add_argument("--dataset_name", type=str, default="HuggingFaceH4/MATH-500")
+    p.add_argument("--dataset_name", type=str, default="/tmp/zefan/datasets/MATH-500")
     p.add_argument("--bsz", type=int, default=5)
     p.add_argument("--max_length", type=int, default=32000)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--method", type=str, default="full")
+    p.add_argument("--max_samples", type=int, default=-1)
     return p.parse_args()
 
 if __name__ == "__main__":
@@ -235,8 +236,10 @@ if __name__ == "__main__":
     engine = StaticEngine(attn_mode=args.method, max_len=args.max_length, batch_size=bsz)
     dataset = load_dataset(args.dataset_name, split="test")
     tokenized_prompts = []
-    for i in range(len(dataset)):
+
+    for i in range(min(args.max_samples, len(dataset))):
         input_text = template.format(ctx=prefix + dataset[i]['problem'])
         input_ids = engine.tokenizer.encode(input_text, return_tensors="pt", add_special_tokens=False)
         tokenized_prompts.append(input_ids)
+
     engine.serve(tokenized_prompts)
