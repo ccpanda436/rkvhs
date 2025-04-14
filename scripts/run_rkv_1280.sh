@@ -2,5 +2,6 @@ export CUDA_VISIBLE_DEVICES=1
 
 python3 ./code/main.py \
 --method rkv \
---bsz 150 \
---max_samples 150
+--bsz 100 \
+--max_samples 500 \
+--budget 1280
