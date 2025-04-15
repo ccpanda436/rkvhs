@@ -246,7 +246,9 @@ if __name__ == "__main__":
     random.seed(seed)
     bsz = args.bsz
     engine = StaticEngine(model_name=args.model_name, model_family=args.model_family, attn_mode=args.method, max_len=args.max_length, batch_size=bsz, budget=args.budget)
-    dataset = load_dataset(args.dataset_name, split="test")
+    # dataset = load_dataset(args.dataset_name, split="test")
+    with open(args.dataset_name, "r") as f:
+        dataset = json.load(f)
     tokenized_prompts = []
 
     for i in range(min(args.max_samples, len(dataset))):
