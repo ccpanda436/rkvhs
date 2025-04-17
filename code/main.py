@@ -63,8 +63,9 @@ def sample_token(logits: torch.Tensor, temperature=0.6, top_p=0.95, top_k=-1):
     return token
 
 class StaticEngine:
-    def __init__(self, model_name="/tmp/zefan/models/DeepSeek-R1-Distill-Llama-8B", model_family="", temperature=0.6, top_p=0.95, attn_mode="full", max_len=32000, batch_size=2, budget=1024):
+    def __init__(self, model_name="/tmp/zefan/models/DeepSeek-R1-Distill-Llama-8B", model_family="", output_dir="", temperature=0.6, top_p=0.95, attn_mode="full", max_len=32000, batch_size=2, budget=1024):
         self.model_family = model_family
+        self.output_dir = output_dir
         self.temperature = temperature
         self.top_p = top_p
         self.bsz = batch_size
@@ -214,7 +215,7 @@ class StaticEngine:
                     self.kv_cache.real_offset[self.kv_cache.need_compress] = self.kv_cache.budget
                 if all(done):
                     break
-            with open(f"{str(datetime.now())}.jsonl", "a") as f:
+            with open(self.output_dir, "a") as f:
                 for j in range(bsz):
                     pred = self.tokenizer.decode(ret[j])
                     f.write(json.dumps({'pred': pred}, ensure_ascii=False) + "\n")
@@ -227,13 +228,14 @@ class StaticEngine:
 def parse_args() -> Namespace:
     p = ArgumentParser()
     p.add_argument("--model_name", type=str, default="/tmp/zefan/models/")
+    p.add_argument("--model_family", type=str, default="llama")
     p.add_argument("--dataset_name", type=str, default="/tmp/zefan/datasets/MATH-500")
     p.add_argument("--output_dir", type=str, default="")
     p.add_argument("--bsz", type=int, default=5)
     p.add_argument("--max_length", type=int, default=32000)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--method", type=str, default="full")
-    p.add_argument("--max_samples", type=int, default=-1)
+    p.add_argument("--max_samples", type=int, default=99999)
     p.add_argument("--budget", type=int, default=-1)
     return p.parse_args()
 
@@ -245,10 +247,12 @@ if __name__ == "__main__":
     np.random.seed(seed)
     random.seed(seed)
     bsz = args.bsz
-    engine = StaticEngine(model_name=args.model_name, model_family=args.model_family, attn_mode=args.method, max_len=args.max_length, batch_size=bsz, budget=args.budget)
+    engine = StaticEngine(model_name=args.model_name, model_family=args.model_family, output_dir=args.output_dir, attn_mode=args.method, max_len=args.max_length, batch_size=bsz, budget=args.budget)
     # dataset = load_dataset(args.dataset_name, split="test")
+    dataset = []
     with open(args.dataset_name, "r") as f:
-        dataset = json.load(f)
+        for line in f.readlines():
+            dataset.append(json.loads(line.strip()))
     tokenized_prompts = []
 
     for i in range(min(args.max_samples, len(dataset))):
