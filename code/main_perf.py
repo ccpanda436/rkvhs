@@ -22,6 +22,7 @@ import sys
 import torch
 import time
 from tqdm import tqdm
+import gc
 import threading
 from queue import Queue
 from datetime import datetime
@@ -65,6 +66,15 @@ def sample_token(logits: torch.Tensor, temperature=0.6, top_p=0.95, top_k=-1):
 
 class StaticEngine:
     def __init__(self, model_name="/tmp/zefan/models/DeepSeek-R1-Distill-Llama-8B", model_family="", output_dir="", temperature=0.6, top_p=0.95, attn_mode="full", max_len=32000, batch_size=2, budget=1024):
+
+        # Add metrics tracking
+        self.metrics = {
+            "total_tokens": 0,
+            "total_time": 0,
+            "memory_usage": [],
+            "per_token_latencies": []
+        }
+
         self.model_family = model_family
         self.output_dir = output_dir
         self.temperature = temperature
@@ -169,6 +179,15 @@ class StaticEngine:
         # assert len(tokenized_prompts) % self.bsz == 0
         progress_bar = tqdm(range(len(tokenized_prompts)))
         num_reqs = len(tokenized_prompts)
+
+      
+        # Record baseline memory before generation
+        gc.collect()
+        torch.cuda.empty_cache()
+        baseline_memory = torch.cuda.memory_allocated() / (1024 ** 3)  # Convert to GB
+
+        total_start_time = time.time()
+
         for i in range((len(tokenized_prompts) + self.bsz -1) // self.bsz):
             ret = [[] for _ in range(self.bsz)]
             batch = []
@@ -187,26 +206,59 @@ class StaticEngine:
             self.model.cache_seqlens = cache_seqlens.to(self.device)
             bsz = input_ids.shape[0]
             self.kv_cache.clear()
+
+            
+            # Prefill phase timing
+            prefill_start = time.time()
+            logits = self.model.inference(input_ids=input_ids.to(self.device), position_ids=self.get_ctx(input_ids), kv_cache=self.kv_cache)
+            next_token = sample_token(logits[:, -1, :], temperature=self.temperature, top_p=self.top_p)
+            prefill_time = time.time() - prefill_start
+            
+            # Track tokens from prefill
+            tokens_in_prefill = input_ids.shape[1] * bsz
+            self.metrics["total_tokens"] += tokens_in_prefill
+            
+            # Record memory after KV cache initialization
+            peak_memory = torch.cuda.max_memory_allocated() / (1024 ** 3)  # Convert to GB
+            self.metrics["memory_usage"].append(peak_memory)
+            
+
             logits = self.model.inference(input_ids=input_ids.to(self.device), position_ids=self.get_ctx(input_ids), kv_cache=self.kv_cache)
             next_token = sample_token(logits[:, -1, :], temperature=self.temperature, top_p=self.top_p)
             for j in range(bsz):
                 ret[j].append(next_token[j].item())
             done = [False] * bsz
+
+            # 新增代码：解码阶段计时变量
+            token_times = []
+            tokens_generated = 0
+
             while True:
+                # 新增代码：每个token生成的开始时间
+                token_start = time.time()
+
                 self.in_queue.put((0, next_token))
                 token_cpu = next_token.to("cpu")
                 cur_kv_offset = self.kv_cache.get_kv_len().to("cpu")
                 if isinstance(self.kv_cache, R1KV):
                     self.in_queue_evict.put(0)
+
+
+                new_tokens = 0
                 for j in range(bsz):
                     if not done[j]:
                         ret[j].append(token_cpu[j].item())
+                        new_tokens += 1
                         if cur_kv_offset[j] == self.model.max_length - 1:
                             cur_kv_offset[j] = 0
                             done[j] = True
                             progress_bar.update(1)
                     else:
                         cur_kv_offset[j] = 0
+
+
+
+
                 _, next_token = self.out_queue.get()
                 self.kv_cache.inc_offset()
                 self.kv_cache.kv_offset *= (cur_kv_offset != 0).to(torch.int32).to(self.device)
@@ -214,25 +266,41 @@ class StaticEngine:
                     self.out_queue_evict.get()
                     self.kv_cache.real_offset *= (cur_kv_offset != 0).to(torch.int32).to(self.device)
                     self.kv_cache.real_offset[self.kv_cache.need_compress] = self.kv_cache.budget
+
+                # 新增代码：计算token生成时间
+                token_end = time.time()
+                token_time = token_end - token_start
+                
+                # 新增代码：只计算活跃的token（排除已完成序列的）
+                if new_tokens > 0:
+                    tokens_generated += new_tokens
+                    token_latency = token_time / new_tokens
+                    self.metrics["per_token_latencies"].append(token_latency)
+
                 if all(done):
                     break
+
+            # 新增代码：更新总生成token数
+            self.metrics["total_tokens"] += tokens_generated
+                
             with open(self.output_dir, "a") as f:
                 for j in range(bsz):
                     pred = self.tokenizer.decode(ret[j])
                     f.write(json.dumps({'pred': pred}, ensure_ascii=False) + "\n")
 
+        # 新增代码：记录总结束时间和计算总时间
         total_end_time = time.time()
         self.metrics["total_time"] = total_end_time - total_start_time
+
         
-        # Calculate and print metrics
+        # 新增代码：计算并打印指标
         total_tokens = self.metrics["total_tokens"]
         total_time = self.metrics["total_time"]
         throughput = total_tokens / total_time
         avg_token_latency = np.mean(self.metrics["per_token_latencies"]) if self.metrics["per_token_latencies"] else 0
         
-        # For memory savings, we need to compare with baseline (full attention)
+        # 新增代码：内存节省计算
         if isinstance(self.kv_cache, R1KV):
-            # This is an approximation - ideally you'd run with both methods
             memory_savings = f"Using R1KV with {self.attn_mode} mode"
         else:
             memory_savings = "Using full attention (no savings)"
