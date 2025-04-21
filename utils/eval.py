@@ -59,44 +59,26 @@ def merge_multiple_json_files_with_custom_order(file1_path, second_json_files, o
 
 # 使用示例
 if __name__ == "__main__":
-    file1_path = "/tmp/zefan/results_simplifykv_2048_256_think_0.03_qwen14b.json"  # 第一个JSON文件路径
+    file1_path = "/tmp/zefan/GenerativeCompression/omni_math_rule/evaluation/data/aime24/test.jsonl"  # 第一个JSON文件路径
     
     # 手动指定第二JSON文件的顺序
     second_json_files = [
-        "2025-04-14 19:50:31.636896.jsonl",
-        "2025-04-14 20:10:41.439537.jsonl",
+        "/tmp/zefan/outputs/Sky-T1-32B-Preview-full-aime24.jsonl",
     ]
 
-    # 2025-04-14 18:44:42.348199.jsonl
-    # 2025-04-14 19:00:54.979502.jsonl
-    # 2025-04-14 19:16:57.236300.jsonl
-    # 2025-04-14 19:33:03.965602.jsonl
-    # 2025-04-14 19:55:23.000999.jsonl
-    # merged_1024.json
+
+    # file1_path = "/tmp/zefan/GenerativeCompression/omni_math_rule/evaluation/data/math/test.jsonl"  # 第一个JSON文件路径
     
-    # 2025-04-14 18:46:12.593413.jsonl
-    # 2025-04-14 19:03:47.410273.jsonl
-    # 2025-04-14 19:20:28.841828.jsonl
-    # 2025-04-14 19:37:53.838340.jsonl
-    # 2025-04-14 19:49:05.025602.jsonl
-    # merged_1280.json
+    # # 手动指定第二JSON文件的顺序
+    # second_json_files = [
+    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-full-math-0.jsonl",
+    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-full-math-1.jsonl",
+    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-full-math-2.jsonl",
+    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-full-math-3.jsonl",
+    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-full-math-4.jsonl",
+    # ]
 
-    # 2025-04-14 18:46:31.757766.jsonl
-    # 2025-04-14 19:05:20.956376.jsonl
-    # 2025-04-14 19:22:59.448134.jsonl
-    # 2025-04-14 19:41:01.513347.jsonl
-    # 2025-04-14 19:59:27.512735.jsonl
-    # merged_1536.json
-
-    # 2025-04-14 19:33:31.254459.jsonl
-    # 2025-04-14 19:50:52.688471.jsonl
-    # 2025-04-14 20:07:22.702906.jsonl
-    # merged_1024_fix.json 
-
-    # 2025-04-14 19:50:31.636896.jsonl
-    # 2025-04-14 20:10:41.439537.jsonl
-    # merged_2048.json
-
-    output_path = "/tmp/zefan/results/merged_2048.json"  # 输出JSON文件路径
+    # output_path = "/tmp/zefan/outputs/outputs_math/Sky-T1-32B-Preview-full-math.jsonl"  # 输出JSON文件路径
+    output_path = "/tmp/zefan/outputs/outputs_aime24/Sky-T1-32B-Preview-full-aime24.jsonl"  # 输出JSON文件路径
     
     merge_multiple_json_files_with_custom_order(file1_path, second_json_files, output_path)

@@ -9,4 +9,4 @@ python3 /tmp/zefan/RKV-HS/code/main_perf.py \
 --budget 128 \
 --method rkv \
 --max_length 32768 \
---bsz 12w8
+--bsz 128
