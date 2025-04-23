@@ -5,7 +5,6 @@ python3 /tmp/zefan/RKV-HS/code/main.py \
 --dataset_name /tmp/zefan/RKV-HS/data/math_5/math_4.jsonl \
 --model_family qwen \
 --output_dir /tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-math-4.jsonl \
---max_samples 35 \
---method fullkv \
+--method full \
 --max_length 16384 \
---bsz 35
+--bsz 4
