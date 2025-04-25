@@ -5,8 +5,8 @@ python3 /tmp/zefan/RKV-HS/code/main_perf.py \
 --dataset_name /tmp/zefan/RKV-HS/data/input_70.jsonl \
 --model_family qwen \
 --output_dir /tmp/zefan/outputs/DS-R-D-Qwen-32B-rkv-70-32768.jsonl \
---max_samples 32 \
+--max_samples 48 \
 --budget 1024 \
 --method rkv \
 --max_length 32768 \
---bsz 32
+--bsz 48

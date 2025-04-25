@@ -37,7 +37,7 @@ def merge_jsonl(input_pattern, output_file):
     print(f"合并完成，输出文件 {output_file} 包含总共 {total_lines} 行")
 
 if __name__ == "__main__":
-    input_pattern = "/tmp/zefan/outputs/Sky-T1-32B-Preview-full-math-*.jsonl"  # 替换为你的输入文件匹配模式
-    output_file = "/tmp/zefan/outputs/Sky-T1-32B-Preview-full-math.jsonl"  # 替换为你想要的输出文件路径
+    input_pattern = "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-*.jsonl"  # 替换为你的输入文件匹配模式
+    output_file = "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24.jsonl"  # 替换为你想要的输出文件路径
     
     merge_jsonl(input_pattern, output_file)

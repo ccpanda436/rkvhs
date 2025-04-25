@@ -218,7 +218,7 @@ class StaticEngine:
             with open(self.output_dir, "a") as f:
                 for j in range(bsz):
                     pred = self.tokenizer.decode(ret[j])
-                    f.write(json.dumps({'pred': pred}, ensure_ascii=False) + "\n")
+                    f.write(json.dumps({'pred': pred, "output_len": len(ret[j])}, ensure_ascii=False) + "\n")
 
         self.stop_event.set()
         self.forward_thread.join()

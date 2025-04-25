@@ -46,6 +46,7 @@ def merge_multiple_json_files_with_custom_order(file1_path, second_json_files, o
     for i in range(records_to_keep):
         if i < len(all_json2_lines) and 'pred' in all_json2_lines[i]:
             json1_lines[i]['output'] = all_json2_lines[i]['pred']
+            # json1_lines[i]['output_len'] = all_json2_lines[i]['output_len']
         result_lines.append(json1_lines[i])
     
     # 写入结果到输出文件
@@ -59,12 +60,54 @@ def merge_multiple_json_files_with_custom_order(file1_path, second_json_files, o
 
 # 使用示例
 if __name__ == "__main__":
-    file1_path = "/tmp/zefan/GenerativeCompression/omni_math_rule/evaluation/data/aime24/test.jsonl"  # 第一个JSON文件路径
+
+    # file1_path = "/tmp/zefan/GenerativeCompression/omni_math_rule/evaluation/data/aime24/test.jsonl"  # 第一个JSON文件路径
     
-    # 手动指定第二JSON文件的顺序
-    second_json_files = [
-        "/tmp/zefan/outputs/Sky-T1-32B-Preview-full-aime24.jsonl",
-    ]
+    # # 手动指定第二JSON文件的顺序
+    # second_json_files = [
+    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-0.jsonl",
+    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-1.jsonl",
+    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-2.jsonl",
+    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-3.jsonl",
+    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-4.jsonl",
+    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-5.jsonl",
+    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-6.jsonl",
+    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-7.jsonl",
+    # ]
+
+    # output_path = "/tmp/zefan/outputs/aime24/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24.jsonl"  # 输出JSON文件路径
+
+
+
+
+
+
+    # file1_path = "/tmp/zefan/GenerativeCompression/omni_math_rule/evaluation/data/aime24/test.jsonl"  # 第一个JSON文件路径
+    
+    # # 手动指定第二JSON文件的顺序
+    # second_json_files = [
+    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-0.jsonl",
+    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-1.jsonl",
+    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-2.jsonl",
+    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-3.jsonl",
+    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-4.jsonl",
+    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-5.jsonl",
+    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-6.jsonl",
+    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-7.jsonl",
+    # ]
+
+    # output_path = "/tmp/zefan/outputs/aime24/Sky-T1-32B-Preview-fullkv-aime24.jsonl"  # 输出JSON文件路径
+
+
+
+
+
+
+
+
+
+
+
 
 
     # file1_path = "/tmp/zefan/GenerativeCompression/omni_math_rule/evaluation/data/math/test.jsonl"  # 第一个JSON文件路径
@@ -79,6 +122,14 @@ if __name__ == "__main__":
     # ]
 
     # output_path = "/tmp/zefan/outputs/outputs_math/Sky-T1-32B-Preview-full-math.jsonl"  # 输出JSON文件路径
-    output_path = "/tmp/zefan/outputs/outputs_aime24/Sky-T1-32B-Preview-full-aime24.jsonl"  # 输出JSON文件路径
+
+    file1_path = "/tmp/zefan/GenerativeCompression/omni_math_rule/evaluation/data/aime24/test.jsonl"  # 第一个JSON文件路径
+    
+    # 手动指定第二JSON文件的顺序
+    second_json_files = [
+        "/tmp/zefan/outputs/Sky-T1-32B-Preview-rkv-aime24-2048.jsonl",
+    ]
+
+    output_path = "/tmp/zefan/outputs/aime24/Sky-T1-32B-Preview-rkv-aime24-2048.jsonl"  # 输出JSON文件路径
     
     merge_multiple_json_files_with_custom_order(file1_path, second_json_files, output_path)
