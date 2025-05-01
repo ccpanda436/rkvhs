@@ -1,6 +1,6 @@
 import os
 
-def split_jsonl(input_file, output_prefix, chunk_size=125):
+def split_jsonl(input_file, output_prefix, chunk_size=4):
     """
     将JSONL文件分割成多个小文件
     
@@ -25,14 +25,14 @@ def split_jsonl(input_file, output_prefix, chunk_size=125):
         end_idx = min((i + 1) * chunk_size, total_lines)
         chunk = lines[start_idx:end_idx]
         
-        output_file = f"{output_prefix}_{i+1}.jsonl"
+        output_file = f"{output_prefix}_{i}.jsonl"
         with open(output_file, 'w', encoding='utf-8') as f:
             f.writelines(chunk)
         
         print(f"已创建文件 {output_file}，包含 {len(chunk)} 行")
 
 if __name__ == "__main__":
-    input_file = "input.jsonl"  # 替换为你的输入文件名
-    output_prefix = "output/split"  # 替换为你想要的输出文件前缀
+    input_file = "/tmp/zefan/RKV-HS/data/aime24.jsonl"  # 替换为你的输入文件名
+    output_prefix = "/tmp/zefan/RKV-HS/data/aime24_8/aime24"  # 替换为你想要的输出文件前缀
     
-    split_jsonl(input_file, output_prefix, 125)
+    split_jsonl(input_file, output_prefix, 4)

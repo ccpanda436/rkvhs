@@ -1,0 +1,10 @@
+export CUDA_VISIBLE_DEVICES=1
+
+python3 /tmp/zefan/RKV-HS/code/main.py \
+--model_name /tmp/zefan/models/Sky-T1-32B-Preview \
+--dataset_name /tmp/zefan/RKV-HS/data/math_5/math_1.jsonl \
+--model_family qwen \
+--output_dir /tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-math-1.jsonl \
+--method full \
+--max_length 16384 \
+--bsz 4
