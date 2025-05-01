@@ -30,6 +30,8 @@ import numpy as np
 from transformers import AutoTokenizer
 import flashinfer
 from llama import Llama
+from qwen2 import Qwen2Llama
+from qwen3 import Qwen3
 import json
 from kv_cache import KV_Cache, R1KV
 from datasets import load_dataset
@@ -70,7 +72,14 @@ class StaticEngine:
         self.bsz = batch_size
         self.attn_mode = attn_mode
         self.device = "cuda:0"
-        self.model = Llama(model_name=model_name, attn_mode=attn_mode, max_length=max_len)
+        if model_family == "llama":
+            self.model = Llama(model_name=model_name, attn_mode=attn_mode, max_length=max_len)
+        elif model_family == "qwen2":
+            self.model = Qwen2(model_name=model_name, attn_mode=attn_mode, max_length=max_len)
+        elif model_family == "qwen3":
+            self.model = Qwen3(model_name=model_name, attn_mode=attn_mode, max_length=max_len)
+        else:
+            raise ValueError(f"Unsupported model family: {model_family}")
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         self.maybe_eos_token = [self.tokenizer.eos_token_id]
         self.fwd_stream = torch.get_device_module(self.device).Stream()

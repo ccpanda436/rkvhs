@@ -83,7 +83,7 @@ class Qwen2Layer:
         self.bqkv = self.bqkv.to(device, non_blocking=True)
 
 
-class Qwen:
+class Qwen2:
     def __init__(self, model_name, max_length=32*1024, attn_mode='full') -> None:
         self.device = "cuda:0"
         self.dtype = torch.bfloat16
