@@ -30,7 +30,6 @@ import numpy as np
 from transformers import AutoTokenizer
 import flashinfer
 from llama import Llama
-from qwen import Qwen
 import json
 from kv_cache import KV_Cache, R1KV
 from datasets import load_dataset
@@ -63,20 +62,13 @@ def sample_token(logits: torch.Tensor, temperature=0.6, top_p=0.95, top_k=-1):
     return token
 
 class StaticEngine:
-    def __init__(self, model_name="/tmp/zefan/models/DeepSeek-R1-Distill-Llama-8B", model_family="", temperature=0.6, top_p=0.95, attn_mode="full", max_len=32000, batch_size=2, budget=1024):
-        self.model_family = model_family
+    def __init__(self, model_name="deepseek-ai/DeepSeek-R1-Distill-Llama-8B", temperature=0.6, top_p=0.95, attn_mode="full", max_len=32000, batch_size=2):
         self.temperature = temperature
         self.top_p = top_p
         self.bsz = batch_size
         self.attn_mode = attn_mode
         self.device = "cuda:0"
-        if self.model_family == "llama":
-            self.model = Llama(model_name=model_name, attn_mode=attn_mode, max_length=max_len)
-        elif self.model_family == "qwen":
-            self.model = Qwen(model_name=model_name, attn_mode=attn_mode, max_length=max_len)
-        else:
-            raise ValueError(f"Unsupported model family: {self.model_family}")
-        self.budget = budget
+        self.model = Llama(model_name=model_name, attn_mode=attn_mode, max_length=max_len)
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         self.maybe_eos_token = [self.tokenizer.eos_token_id]
         self.fwd_stream = torch.get_device_module(self.device).Stream()
@@ -95,7 +87,6 @@ class StaticEngine:
             self.kv_cache = R1KV(
                 self.model.config,
                 batch_size=batch_size,
-                budget=self.budget,
             )
             self.kv_cache.eviction_pos -= 1
         else:
@@ -164,7 +155,7 @@ class StaticEngine:
             self.out_queue_evict.put(step)
 
     def serve(self, tokenized_prompts):
-        # assert len(tokenized_prompts) % self.bsz == 0
+        assert len(tokenized_prompts) % self.bsz == 0
         progress_bar = tqdm(range(len(tokenized_prompts)))
         num_reqs = len(tokenized_prompts)
         for i in range((len(tokenized_prompts) + self.bsz -1) // self.bsz):
@@ -185,6 +176,7 @@ class StaticEngine:
             self.model.cache_seqlens = cache_seqlens.to(self.device)
             bsz = input_ids.shape[0]
             self.kv_cache.clear()
+            self.kv_cache.cache_seqlens = cache_seqlens.to(self.device)
             logits = self.model.inference(input_ids=input_ids.to(self.device), position_ids=self.get_ctx(input_ids), kv_cache=self.kv_cache)
             next_token = sample_token(logits[:, -1, :], temperature=self.temperature, top_p=self.top_p)
             for j in range(bsz):
@@ -221,20 +213,19 @@ class StaticEngine:
 
         self.stop_event.set()
         self.forward_thread.join()
+        if self.attn_mode != "full":
+            self.stop_event_evict.set()
+            self.forward_thread_evict.join()
         progress_bar.close()
 
 
 def parse_args() -> Namespace:
     p = ArgumentParser()
-    p.add_argument("--model_name", type=str, default="/tmp/zefan/models/")
-    p.add_argument("--dataset_name", type=str, default="/tmp/zefan/datasets/MATH-500")
-    p.add_argument("--output_dir", type=str, default="")
+    p.add_argument("--dataset_name", type=str, default="HuggingFaceH4/MATH-500")
     p.add_argument("--bsz", type=int, default=5)
     p.add_argument("--max_length", type=int, default=32000)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--method", type=str, default="full")
-    p.add_argument("--max_samples", type=int, default=-1)
-    p.add_argument("--budget", type=int, default=-1)
     return p.parse_args()
 
 if __name__ == "__main__":
@@ -245,15 +236,11 @@ if __name__ == "__main__":
     np.random.seed(seed)
     random.seed(seed)
     bsz = args.bsz
-    engine = StaticEngine(model_name=args.model_name, model_family=args.model_family, attn_mode=args.method, max_len=args.max_length, batch_size=bsz, budget=args.budget)
-    # dataset = load_dataset(args.dataset_name, split="test")
-    with open(args.dataset_name, "r") as f:
-        dataset = json.load(f)
+    engine = StaticEngine(attn_mode=args.method, max_len=args.max_length, batch_size=bsz)
+    dataset = load_dataset(args.dataset_name, split="test")
     tokenized_prompts = []
-
-    for i in range(min(args.max_samples, len(dataset))):
+    for i in range(len(dataset)):
         input_text = template.format(ctx=prefix + dataset[i]['problem'])
         input_ids = engine.tokenizer.encode(input_text, return_tensors="pt", add_special_tokens=False)
         tokenized_prompts.append(input_ids)
-
     engine.serve(tokenized_prompts)

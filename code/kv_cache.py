@@ -279,14 +279,28 @@ class R1KV:
         bsz, _, incoming, _ = new_v_cache.shape
 
         if incoming > 1:
-            assert incoming <= self.budget, f"incoming ({incoming}) must be less than or equal to budget ({self.budget}) "
-            self.k_cache[layer_idx][:, :, :incoming].copy_(new_k_cache, non_blocking=True)
-            self.v_cache[layer_idx][:, :, :incoming].copy_(new_v_cache, non_blocking=True)
             if layer_idx == 0:
                 self.kv_offset += incoming
                 self.real_offset += incoming
-
-            return self.k_cache[layer_idx], self.v_cache[layer_idx], self.kv_offset
+            if incoming <= self.budget:
+                assert incoming <= self.budget, f"incoming ({incoming}) must be less than or equal to budget ({self.budget}) "
+                self.k_cache[layer_idx][:, :, :incoming].copy_(new_k_cache, non_blocking=True)
+                self.v_cache[layer_idx][:, :, :incoming].copy_(new_v_cache, non_blocking=True)
+                return self.k_cache[layer_idx], self.v_cache[layer_idx], self.kv_offset
+            else:
+                for i in range(bsz):
+                    if self.cache_seqlens[i] > self.budget:
+                        static_key_states = new_k_cache[i].clone()
+                        static_value_states = new_v_cache[i].clone()
+                        static_query_states = new_q[i, :, -self.window_size:].clone()
+                        self.evict_one_seq(static_key_states, static_value_states, static_query_states)
+                        self.k_cache[layer_idx][i, :, :self.budget].copy_(static_key_states[:, :self.budget], non_blocking=True)
+                        self.v_cache[layer_idx][i, :, :self.budget].copy_(static_value_states[:, :self.budget], non_blocking=True)
+                    else:
+                        self.k_cache[layer_idx][i, :, :self.budget].copy_(new_k_cache[i, :, :self.budget], non_blocking=True)
+                        self.v_cache[layer_idx][i, :, :self.budget].copy_(new_v_cache[i, :, :self.budget], non_blocking=True)
+                
+                return new_k_cache, new_v_cache, self.kv_offset
 
         else:
             self.q_cache[layer_idx].copy_(torch.cat([self.q_cache[layer_idx][:, :, 1:], new_q], dim=2))
