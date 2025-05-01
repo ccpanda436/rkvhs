@@ -30,7 +30,7 @@ import numpy as np
 from transformers import AutoTokenizer
 import flashinfer
 from llama import Llama
-from qwen2 import Qwen2Llama
+from qwen2 import Qwen2
 from qwen3 import Qwen3
 import json
 from kv_cache import KV_Cache, R1KV
@@ -80,6 +80,7 @@ class StaticEngine:
             self.model = Qwen3(model_name=model_name, attn_mode=attn_mode, max_length=max_len)
         else:
             raise ValueError(f"Unsupported model family: {model_family}")
+        self.budget = budget
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         self.maybe_eos_token = [self.tokenizer.eos_token_id]
         self.fwd_stream = torch.get_device_module(self.device).Stream()
@@ -98,6 +99,7 @@ class StaticEngine:
             self.kv_cache = R1KV(
                 self.model.config,
                 batch_size=batch_size,
+                budget=self.budget,
             )
             self.kv_cache.eviction_pos -= 1
         else:
@@ -259,7 +261,7 @@ if __name__ == "__main__":
         for line in f.readlines():
             dataset.append(json.loads(line.strip()))
     tokenized_prompts = []
-    for i in range(len(dataset)):
+    for i in range(min(args.max_samples, len(dataset))):
         input_text = template.format(ctx=prefix + dataset[i]['problem'])
         input_ids = engine.tokenizer.encode(input_text, return_tensors="pt", add_special_tokens=False)
         tokenized_prompts.append(input_ids)
