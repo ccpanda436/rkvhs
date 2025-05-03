@@ -24,7 +24,7 @@ import flashinfer
 from transformers import Qwen3ForCausalLM, Qwen3Config
 from transformers.models.qwen3.modeling_qwen3 import Qwen3DecoderLayer
 from flash_attn import flash_attn_with_kvcache
-from kv_cache import KV_Cache, R1KV
+from kv_cache import KV_Cache, RKV, SnapKV
 
 def layer_norm(
     hidden_states: torch.Tensor,
@@ -37,6 +37,7 @@ class Qwen3Layer:
     def __init__(self, layer_idx) -> None:
         
         self.wqkv :torch.Tensor = None
+        self.qkv :torch.Tensor = None
         self.wo :torch.Tensor = None
 
         self.gate_up_proj :torch.Tensor = None 
@@ -156,7 +157,7 @@ class Qwen3:
     ):  
         hidden_states = layer_norm(hidden_states, buffer.input_layernorm_variance_epsilon, buffer.input_layernorm_weight)
         bsz, q_len, _ = hidden_states.size()
-        qkv = F.linear(hidden_states, buffer.wqkv, bias=buffer.bqkv)
+        qkv = F.linear(hidden_states, buffer.wqkv)
         query_states, key_states, value_states = qkv.split([buffer.q_size, buffer.kv_size, buffer.kv_size], dim=-1)
         query_states = layer_norm(query_states.contiguous().view(bsz, q_len, -1, self.head_dim), buffer.q_norm_variance_epsilon, buffer.q_norm_weight).view(bsz, q_len, -1)
         key_states = layer_norm(key_states.contiguous().view(bsz, q_len, -1, self.head_dim), buffer.k_norm_variance_epsilon, buffer.k_norm_weight).view(bsz, q_len, -1)
@@ -199,7 +200,9 @@ class Qwen3:
         if seq_len > 1:
             if bsz > 1:
                 kv_cache.kv_offset.copy_(self.cache_seqlens)
-                if isinstance(kv_cache, R1KV):
+                if isinstance(kv_cache, RKV):
+                    kv_cache.real_offset.copy_(self.cache_seqlens)
+                elif isinstance(kv_cache, SnapKV):
                     kv_cache.real_offset.copy_(self.cache_seqlens)
                 hidden_states = hidden_states.gather(1, kv_cache.kv_offset.unsqueeze(-1).unsqueeze(-1).expand(-1, -1, hidden_states.shape[2]).long() - 1)
             else:
@@ -242,7 +245,7 @@ class Qwen3:
                 cache_seqlens=kv_offset,
                 causal=True
             )
-        elif isinstance(kv_cache, R1KV):
+        elif isinstance(kv_cache, RKV):
             query_states, key_states = self.apply_rotary_pos_emb(query_states, key_states, position_ids)
             k_cache, v_cache, kv_offset = kv_cache.update_kv_cache(query_states, key_states, value_states, layer_idx)
             hidden_states = flash_attn_with_kvcache(
@@ -254,7 +257,18 @@ class Qwen3:
                 cache_seqlens=kv_offset,
                 causal=True
             )
-
+        elif isinstance(kv_cache, SnapKV):
+            query_states, key_states = self.apply_rotary_pos_emb(query_states, key_states, position_ids)
+            k_cache, v_cache, kv_offset = kv_cache.update_kv_cache(query_states, key_states, value_states, layer_idx)
+            hidden_states = flash_attn_with_kvcache(
+                q=query_states.transpose(1, 2),
+                k_cache=k_cache.transpose(1, 2),
+                v_cache=v_cache.transpose(1, 2),
+                k = key_states.transpose(1, 2) if q_len == 1 else None,
+                v = value_states.transpose(1, 2) if q_len == 1 else None,
+                cache_seqlens=kv_offset,
+                causal=True
+            )
         else:
             raise ValueError(f"Invalid attention mode {self.attn_mode}")
 

@@ -33,7 +33,7 @@ from llama import Llama
 from qwen2 import Qwen2
 from qwen3 import Qwen3
 import json
-from kv_cache import KV_Cache, R1KV
+from kv_cache import KV_Cache, RKV, SnapKV
 from datasets import load_dataset
 
 prefix='''You are solving mathematics problems.
@@ -64,12 +64,13 @@ def sample_token(logits: torch.Tensor, temperature=0.6, top_p=0.95, top_k=-1):
     return token
 
 class StaticEngine:
-    def __init__(self, model_name="/tmp/zefan/models/DeepSeek-R1-Distill-Llama-8B", model_family="", output_dir="", temperature=0.6, top_p=0.95, attn_mode="full", max_len=32000, batch_size=2, budget=1024):
+    def __init__(self, model_name="/tmp/zefan/models/DeepSeek-R1-Distill-Llama-8B", model_family="", output_dir="", temperature=0.6, top_p=0.95, attn_mode="full", max_len=32000, batch_size=2, budget=1024, mix_alpha=0.07):
         self.model_family = model_family
         self.output_dir = output_dir
         self.temperature = temperature
         self.top_p = top_p
         self.bsz = batch_size
+        self.mix_alpha = mix_alpha
         self.attn_mode = attn_mode
         self.device = "cuda:0"
         if model_family == "llama":
@@ -89,14 +90,28 @@ class StaticEngine:
         self.stop_event = threading.Event()
         self.forward_thread = threading.Thread(target=self.forward_thread_func)
         self.forward_thread.start()
-        if self.attn_mode != "full":
+        if self.attn_mode == "rkv":
             self.evict_stream = torch.get_device_module(self.device).Stream()
             self.in_queue_evict = Queue(maxsize=1)
             self.out_queue_evict = Queue(maxsize=1)
             self.stop_event_evict = threading.Event()
             self.forward_thread_evict = threading.Thread(target=self.forward_thread_evict_func)
             self.forward_thread_evict.start()
-            self.kv_cache = R1KV(
+            self.kv_cache = RKV(
+                self.model.config,
+                batch_size=batch_size,
+                budget=self.budget,
+                mix_alpha=self.mix_alpha
+            )
+            self.kv_cache.eviction_pos -= 1
+        elif self.attn_mode == "snapkv":
+            self.evict_stream = torch.get_device_module(self.device).Stream()
+            self.in_queue_evict = Queue(maxsize=1)
+            self.out_queue_evict = Queue(maxsize=1)
+            self.stop_event_evict = threading.Event()
+            self.forward_thread_evict = threading.Thread(target=self.forward_thread_evict_func)
+            self.forward_thread_evict.start()
+            self.kv_cache = SnapKV(
                 self.model.config,
                 batch_size=batch_size,
                 budget=self.budget,
@@ -199,7 +214,7 @@ class StaticEngine:
                 self.in_queue.put((0, next_token))
                 token_cpu = next_token.to("cpu")
                 cur_kv_offset = self.kv_cache.get_kv_len().to("cpu")
-                if isinstance(self.kv_cache, R1KV):
+                if isinstance(self.kv_cache, RKV) or isinstance(self.kv_cache, SnapKV):
                     self.in_queue_evict.put(0)
                 for j in range(bsz):
                     if not done[j]:
@@ -213,7 +228,7 @@ class StaticEngine:
                 _, next_token = self.out_queue.get()
                 self.kv_cache.inc_offset()
                 self.kv_cache.kv_offset *= (cur_kv_offset != 0).to(torch.int32).to(self.device)
-                if isinstance(self.kv_cache, R1KV):
+                if isinstance(self.kv_cache, RKV) or isinstance(self.kv_cache, SnapKV):
                     self.out_queue_evict.get()
                     self.kv_cache.real_offset *= (cur_kv_offset != 0).to(torch.int32).to(self.device)
                     self.kv_cache.real_offset[self.kv_cache.need_compress] = self.kv_cache.budget
@@ -244,6 +259,9 @@ def parse_args() -> Namespace:
     p.add_argument("--method", type=str, default="full")
     p.add_argument("--max_samples", type=int, default=99999)
     p.add_argument("--budget", type=int, default=-1)
+    p.add_argument("--mix_alpha", type=float, default=0.07)
+
+    
     return p.parse_args()
 
 if __name__ == "__main__":
@@ -254,7 +272,7 @@ if __name__ == "__main__":
     np.random.seed(seed)
     random.seed(seed)
     bsz = args.bsz
-    engine = StaticEngine(model_name=args.model_name, model_family=args.model_family, output_dir=args.output_dir, attn_mode=args.method, max_len=args.max_length, batch_size=bsz, budget=args.budget)
+    engine = StaticEngine(model_name=args.model_name, model_family=args.model_family, output_dir=args.output_dir, attn_mode=args.method, max_len=args.max_length, batch_size=bsz, budget=args.budget, mix_alpha=args.mix_alpha)
     # dataset = load_dataset(args.dataset_name, split="test")
     dataset = []
     with open(args.dataset_name, "r") as f:

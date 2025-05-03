@@ -24,7 +24,7 @@ import flashinfer
 from transformers import LlamaForCausalLM, LlamaConfig
 from transformers.models.llama.modeling_llama import LlamaDecoderLayer
 from flash_attn import flash_attn_with_kvcache
-from kv_cache import KV_Cache, R1KV
+from kv_cache import KV_Cache, RKV, SnapKV
 
 def layer_norm(
     hidden_states: torch.Tensor,
@@ -187,7 +187,9 @@ class Llama:
         if seq_len > 1:
             if bsz > 1:
                 kv_cache.kv_offset.copy_(self.cache_seqlens)
-                if isinstance(kv_cache, R1KV):
+                if isinstance(kv_cache, RKV):
+                    kv_cache.real_offset.copy_(self.cache_seqlens)
+                if isinstance(kv_cache, SnapKV):
                     kv_cache.real_offset.copy_(self.cache_seqlens)
                 hidden_states = hidden_states.gather(1, kv_cache.kv_offset.unsqueeze(-1).unsqueeze(-1).expand(-1, -1, hidden_states.shape[2]).long() - 1)
             else:
@@ -230,7 +232,7 @@ class Llama:
                 cache_seqlens=kv_offset,
                 causal=True
             )
-        elif isinstance(kv_cache, R1KV):
+        elif isinstance(kv_cache, RKV):
             query_states, key_states = self.apply_rotary_pos_emb(query_states, key_states, position_ids)
             k_cache, v_cache, kv_offset = kv_cache.update_kv_cache(query_states, key_states, value_states, layer_idx)
             hidden_states = flash_attn_with_kvcache(
@@ -242,7 +244,18 @@ class Llama:
                 cache_seqlens=kv_offset,
                 causal=True
             )
-
+        elif isinstance(kv_cache, SnapKV):
+            query_states, key_states = self.apply_rotary_pos_emb(query_states, key_states, position_ids)
+            k_cache, v_cache, kv_offset = kv_cache.update_kv_cache(query_states, key_states, value_states, layer_idx)
+            hidden_states = flash_attn_with_kvcache(
+                q=query_states.transpose(1, 2),
+                k_cache=k_cache.transpose(1, 2),
+                v_cache=v_cache.transpose(1, 2),
+                k = key_states.transpose(1, 2) if q_len == 1 else None,
+                v = value_states.transpose(1, 2) if q_len == 1 else None,
+                cache_seqlens=kv_offset,
+                causal=True
+            )
         else:
             raise ValueError(f"Invalid attention mode {self.attn_mode}")
 
