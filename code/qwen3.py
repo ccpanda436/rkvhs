@@ -189,7 +189,6 @@ class Qwen3:
             input_ids: torch.LongTensor,
             position_ids: torch.LongTensor,
             kv_cache: KV_Cache):
-
         self.layer_flags.fill_(False)
         bsz, seq_len = input_ids.size()
         hidden_states = F.embedding(input_ids, self.embed_tokens)
