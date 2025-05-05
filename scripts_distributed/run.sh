@@ -16,7 +16,7 @@ for budget in 128 256 512 768 1024 1280 1536; do
         --model_name /tmp/zefan/models/${model} \
         --model_family ${model_family} \
         --dataset_name /tmp/zefan/RKV-HS/data/math_8/${dataset}_${index}.jsonl \
-        --output_dir /tmp/zefan/outputs_May05/${model}-${dataset}-${method}-$5-$7-${index}.jsonl \
+        --output_dir /tmp/zefan/outputs_May05/${model}-${dataset}-${method}-${budget}-${bsz}-${mix_alpha}-${index}.jsonl \
         --method ${method} \
         --budget ${budget} \
         --max_length 16384 \
