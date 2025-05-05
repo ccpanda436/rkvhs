@@ -5,8 +5,8 @@ method=$4
 bsz=$5
 mix_alpha=$6
 
-for index in 0 1 2 3 4 5 6 7; do
-    for budget in 128 256 512 768 1024 1280 1536; do
+for budget in 128 256 512 768 1024 1280 1536; do
+    for index in 0 1 2 3 4 5 6 7; do
 
         export CUDA_VISIBLE_DEVICES=${index}
 
@@ -22,5 +22,6 @@ for index in 0 1 2 3 4 5 6 7; do
         --mix_alpha ${mix_alpha}  > /tmp/zefan/logs_May05/logs_${model}_${dataset}_${method}_${bsz}_${mix_alpha}_${index}.log 2>&1 &
 
     done
+    wait
 done
 
