@@ -49,6 +49,13 @@ Important: Always end your solution with the final answer in this format:
 The entire answer should be contained completely within the \\boxed{} command.'''
 
 template="<｜begin▁of▁sentence｜><｜User｜>{ctx}<｜Assistant｜><think>\n"
+template_qwen3="<｜begin▁of▁sentence｜><|im_start|><｜User｜>{ctx}<|im_end|><|im_start|><｜Assistant｜><think>\n"
+
+model2template = {
+    "llama": template,
+    "qwen2": template,
+    "qwen3": template_qwen3
+}
 
 @torch.inference_mode()
 def sample_token(logits: torch.Tensor, temperature=0.6, top_p=0.95, top_k=-1):
@@ -272,6 +279,7 @@ if __name__ == "__main__":
     np.random.seed(seed)
     random.seed(seed)
     bsz = args.bsz
+    template=model2template[args.model_family]
     engine = StaticEngine(model_name=args.model_name, model_family=args.model_family, output_dir=args.output_dir, attn_mode=args.method, max_len=args.max_length, batch_size=bsz, budget=args.budget, mix_alpha=args.mix_alpha)
     # dataset = load_dataset(args.dataset_name, split="test")
     dataset = []

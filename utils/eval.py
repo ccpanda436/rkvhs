@@ -60,114 +60,29 @@ def merge_multiple_json_files_with_custom_order(file1_path, second_json_files, o
 
 # 使用示例
 if __name__ == "__main__":
-
-    # file1_path = "/tmp/zefan/GenerativeCompression/omni_math_rule/evaluation/data/aime24/test.jsonl"  # 第一个JSON文件路径
-    
-    # # 手动指定第二JSON文件的顺序
-    # second_json_files = [
-    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-0.jsonl",
-    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-1.jsonl",
-    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-2.jsonl",
-    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-3.jsonl",
-    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-4.jsonl",
-    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-5.jsonl",
-    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-6.jsonl",
-    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24-7.jsonl",
-    # ]
-
-    # output_path = "/tmp/zefan/outputs/aime24/DeepSeek-R1-Distill-Qwen-32B-fullkv-aime24.jsonl"  # 输出JSON文件路径
-
-
-
-
-
-
-    # file1_path = "/tmp/zefan/GenerativeCompression/omni_math_rule/evaluation/data/aime24/test.jsonl"  # 第一个JSON文件路径
-    
-    # # 手动指定第二JSON文件的顺序
-    # second_json_files = [
-    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-0.jsonl",
-    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-1.jsonl",
-    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-2.jsonl",
-    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-3.jsonl",
-    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-4.jsonl",
-    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-5.jsonl",
-    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-6.jsonl",
-    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-fullkv-aime24-7.jsonl",
-    # ]
-
-    # output_path = "/tmp/zefan/outputs/aime24/Sky-T1-32B-Preview-fullkv-aime24.jsonl"  # 输出JSON文件路径
-
-
-    # file1_path = "/tmp/zefan/GenerativeCompression/omni_math_rule/evaluation/data/aime24/test.jsonl"  # 第一个JSON文件路径
-    
-    # # 手动指定第二JSON文件的顺序
-    # second_json_files = [
-    #     "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-rkv-aime24-2560.jsonl",
-    # ]
-
-    # output_path = "/tmp/zefan/outputs/aime24/DeepSeek-R1-Distill-Qwen-32B-rkv-aime24-2560.jsonl"  # 输出JSON文件路径
-    
-
-
-
-
-
-
-
-
-
-
-    # file1_path = "/tmp/zefan/GenerativeCompression/omni_math_rule/evaluation/data/math/test.jsonl"  # 第一个JSON文件路径
-    
-    # # 手动指定第二JSON文件的顺序
-    # second_json_files = [
-    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-full-math-0.jsonl",
-    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-full-math-1.jsonl",
-    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-full-math-2.jsonl",
-    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-full-math-3.jsonl",
-    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-full-math-4.jsonl",
-    # ]
-
-    # output_path = "/tmp/zefan/outputs/outputs_math/Sky-T1-32B-Preview-full-math.jsonl"  # 输出JSON文件路径
-
-    # file1_path = "/tmp/zefan/GenerativeCompression/omni_math_rule/evaluation/data/aime24/test.jsonl"  # 第一个JSON文件路径
-    
-    # # 手动指定第二JSON文件的顺序
-    # second_json_files = [
-    #     "/tmp/zefan/outputs/Sky-T1-32B-Preview-rkv-aime24-5120.jsonl",
-    # ]
-
-    # output_path = "/tmp/zefan/outputs/aime24/Sky-T1-32B-Preview-rkv-aime24-5120.jsonl"  # 输出JSON文件路径
-    
-
     file1_path = "/tmp/zefan/GenerativeCompression/omni_math_rule/evaluation/data/math/test.jsonl"  # 第一个JSON文件路径
-    
+
     # 手动指定第二JSON文件的顺序
     second_json_files = [
-        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-math-rkv-128-0.1.jsonl",
-        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-math-rkv-128-0.2.jsonl",
-        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-math-rkv-128-0.3.jsonl",
-        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-math-rkv-128-0.4.jsonl",
-        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-math-rkv-128-0.5.jsonl",
-        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-math-snapkv-128-0.1.jsonl",
-        "/tmp/zefan/outputs/Qwen3-8B-math-rkv-128-0.1.jsonl",
-        "/tmp/zefan/outputs/Qwen3-8B-math-rkv-128-0.2.jsonl",
-        "/tmp/zefan/outputs/Qwen3-8B-math-rkv-128-0.3.jsonl",
-        "/tmp/zefan/outputs/Qwen3-8B-math-snapkv-128-0.1.jsonl"
+        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.02.jsonl",
+        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.04.jsonl",
+        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.06.jsonl",
+        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.08.jsonl",
+        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.12.jsonl",
+        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.14.jsonl",
+        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.16.jsonl",
+        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.18.jsonl"
     ]
 
     output_paths = [
-        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-32B-math-rkv-128-0.1.jsonl",
-        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-32B-math-rkv-128-0.2.jsonl",
-        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-32B-math-rkv-128-0.3.jsonl",
-        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-32B-math-rkv-128-0.4.jsonl",
-        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-32B-math-rkv-128-0.5.jsonl",
-        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-32B-math-snapkv-128-0.1.jsonl",
-        "/tmp/zefan/outputs/math/Qwen3-8B-math-rkv-128-0.1.jsonl",
-        "/tmp/zefan/outputs/math/Qwen3-8B-math-rkv-128-0.2.jsonl",
-        "/tmp/zefan/outputs/math/Qwen3-8B-math-rkv-128-0.3.jsonl",
-        "/tmp/zefan/outputs/math/Qwen3-8B-math-snapkv-128-0.1.jsonl"
+        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.02.jsonl",
+        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.04.jsonl",
+        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.06.jsonl",
+        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.08.jsonl",
+        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.12.jsonl",
+        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.14.jsonl",
+        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.16.jsonl",
+        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.18.jsonl"
     ]
 
     for index in range(len(second_json_files)):
