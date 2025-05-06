@@ -62,29 +62,22 @@ def merge_multiple_json_files_with_custom_order(file1_path, second_json_files, o
 if __name__ == "__main__":
     file1_path = "/tmp/zefan/GenerativeCompression/omni_math_rule/evaluation/data/math/test.jsonl"  # 第一个JSON文件路径
 
+    second_json_files = []
+    output_paths = []
     # 手动指定第二JSON文件的顺序
-    second_json_files = [
-        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.02.jsonl",
-        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.04.jsonl",
-        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.06.jsonl",
-        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.08.jsonl",
-        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.12.jsonl",
-        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.14.jsonl",
-        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.16.jsonl",
-        "/tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.18.jsonl"
-    ]
+    for budget in [256, 512, 768, 1024]:
+        second_json_files.append([])
+        output_paths.append("/tmp/zefan/outputs_May05/DeepSeek-R1-Distill-Qwen-32B-math/DeepSeek-R1-Distill-Qwen-32B-math-rkv-{budget}-32-0.1.jsonl")
+        for index in [0, 1, 2, 3, 4, 5, 6 ,7]:
+            second_json_files[-1].append(f"/tmp/zefan/outputs_May05/DeepSeek-R1-Distill-Qwen-32B-math-rkv-{budget}-32-0.1-{index}.jsonl")
 
-    output_paths = [
-        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.02.jsonl",
-        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.04.jsonl",
-        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.06.jsonl",
-        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.08.jsonl",
-        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.12.jsonl",
-        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.14.jsonl",
-        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.16.jsonl",
-        "/tmp/zefan/outputs/math/DeepSeek-R1-Distill-Qwen-14B-math-rkv-128-0.18.jsonl"
-    ]
+    # 手动指定第二JSON文件的顺序
+    for budget in [1280, 1536]:
+        second_json_files.append([])
+        output_paths.append("/tmp/zefan/outputs_May05/DeepSeek-R1-Distill-Qwen-32B-math/DeepSeek-R1-Distill-Qwen-32B-math-rkv-{budget}-32-0.1.jsonl")
+        for index in [0, 1, 2, 3, 4, 5, 6 ,7]:
+            second_json_files[-1].append(f"/tmp/zefan/outputs_May05/DeepSeek-R1-Distill-Qwen-32B-math-rkv-{budget}-16-0.1-{index}.jsonl")
 
     for index in range(len(second_json_files)):
 
-        merge_multiple_json_files_with_custom_order(file1_path, [second_json_files[index]], output_paths[index])
+        merge_multiple_json_files_with_custom_order(file1_path, second_json_files[index], output_paths[index])
