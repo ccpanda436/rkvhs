@@ -2,12 +2,13 @@ model=$1
 model_family=$2
 dataset=$3
 method=$4
-bsz=$5
-mix_alpha=$6
+budgets=($5)  # 拆成数组
+bsz=$6
+mix_alpha=$7
 
 
 
-for budget in 128 256 512 768 1024 1280 1536; do
+for budget in "${budgets[@]}"; do
     for index in 0 1 2 3 4 5 6 7; do
 
         export CUDA_VISIBLE_DEVICES=${index}
