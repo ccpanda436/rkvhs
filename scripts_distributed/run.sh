@@ -9,7 +9,7 @@ mix_alpha=$7
 
 
 for budget in "${budgets[@]}"; do
-    for index in 0 1 2 3 4 5 6 7; do
+    for index in 3; do
 
         export CUDA_VISIBLE_DEVICES=${index}
 
@@ -25,6 +25,6 @@ for budget in "${budgets[@]}"; do
         --mix_alpha ${mix_alpha}  > /tmp/zefan/logs_May05/logs_${model}_${dataset}_${method}_${budget}_${bsz}_${mix_alpha}_${index}.log 2>&1 &
 
     done
-    wait
+    # wait
 done
 
