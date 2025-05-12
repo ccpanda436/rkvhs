@@ -65,18 +65,11 @@ if __name__ == "__main__":
     second_json_files = []
     output_paths = []
     # 手动指定第二JSON文件的顺序
-    for budget in [128, 256, 512, 768, 1024]:
-        second_json_files.append([])
-        output_paths.append(f"/tmp/zefan/outputs_May05/DeepSeek-R1-Distill-Qwen-32B-math/DeepSeek-R1-Distill-Qwen-32B-math-rkv-{budget}-32-0.1.jsonl")
-        for index in [0, 1, 2, 3, 4, 5, 6 ,7]:
-            second_json_files[-1].append(f"/tmp/zefan/outputs_May05/DeepSeek-R1-Distill-Qwen-32B-math-rkv-{budget}-32-0.1-{index}.jsonl")
-
-    # 手动指定第二JSON文件的顺序
-    for budget in [1280, 1536]:
-        second_json_files.append([])
-        output_paths.append(f"/tmp/zefan/outputs_May05/DeepSeek-R1-Distill-Qwen-32B-math/DeepSeek-R1-Distill-Qwen-32B-math-rkv-{budget}-32-0.1.jsonl")
-        for index in [0, 1, 2, 3, 4, 5, 6 ,7]:
-            second_json_files[-1].append(f"/tmp/zefan/outputs_May05/DeepSeek-R1-Distill-Qwen-32B-math-rkv-{budget}-16-0.1-{index}.jsonl")
+    for budget in [128, 256, 512]:
+        for mix_alpha in [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08]:
+            second_json_files.append([])
+            output_paths.append(f"/tmp/zefan/outputs_May11/DeepSeek-R1-Distill-Llama-8B-math/DeepSeek-R1-Distill-Llama-8B-math-rkv-{budget}-25-{mix_alpha}.jsonl")
+            second_json_files[-1].append(f"/tmp/zefan/outputs_May11/DeepSeek-R1-Distill-Llama-8B-math-rkv-{budget}-25-{mix_alpha}.jsonl")
 
     for index in range(len(second_json_files)):
 
