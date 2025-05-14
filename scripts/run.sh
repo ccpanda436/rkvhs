@@ -8,5 +8,4 @@ python3 /tmp/zefan/RKV-HS/code/main.py \
 --method $5 \
 --budget $6 \
 --max_length 16384 \
---bsz $7 \
---mix_alpha $8
+--bsz $7

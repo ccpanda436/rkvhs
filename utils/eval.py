@@ -65,8 +65,8 @@ if __name__ == "__main__":
     second_json_files = []
     output_paths = []
     # 手动指定第二JSON文件的顺序
-    for budget in [128, 256, 512]:
-        for mix_alpha in [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08]:
+    for budget in [128, 256, 512, 768, 1024]:
+        for mix_alpha in [0.3, 0.4, 0.5, 0.17, 0.18, 0.19, 0]:
             second_json_files.append([])
             output_paths.append(f"/tmp/zefan/outputs_May11/DeepSeek-R1-Distill-Llama-8B-math/DeepSeek-R1-Distill-Llama-8B-math-rkv-{budget}-25-{mix_alpha}.jsonl")
             second_json_files[-1].append(f"/tmp/zefan/outputs_May11/DeepSeek-R1-Distill-Llama-8B-math-rkv-{budget}-25-{mix_alpha}.jsonl")
