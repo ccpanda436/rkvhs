@@ -308,7 +308,7 @@ if __name__ == "__main__":
             "gpqa": "hendrydong/gpqa_diamond",
             "math": "HuggingFaceH4/MATH-500",
             "aime24": "hendrydong/aime24",
-            "aime25": "TIGER-Lab/AIME25"
+            "aime25": "math-ai/AIME25"
         }
         dataset = load_dataset(name2id[args.dataset], split="test")
     
