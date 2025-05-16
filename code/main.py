@@ -303,7 +303,7 @@ if __name__ == "__main__":
         with open(args.dataset_name, "r") as f:
             for line in f.readlines():
                 dataset.append(json.loads(line.strip()))
-    elif args.dataset in ["gpqa", "math", "aime24"]:
+    elif args.dataset in ["gpqa", "math", "aime24", "aime25"]:
         name2id = {
             "gpqa": "hendrydong/gpqa_diamond",
             "math": "HuggingFaceH4/MATH-500",
