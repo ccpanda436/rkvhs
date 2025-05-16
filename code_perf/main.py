@@ -394,7 +394,8 @@ def parse_args() -> Namespace:
     p = ArgumentParser()
     p.add_argument("--model_name", type=str, default="/tmp/zefan/models/")
     p.add_argument("--model_family", type=str, default="llama")
-    p.add_argument("--dataset_name", type=str, default="/tmp/zefan/datasets/MATH-500")
+    p.add_argument("--dataset_name", type=str, default="")
+    p.add_argument("--dataset_dir", type=str, default="")
     p.add_argument("--output_dir", type=str, default="")
     p.add_argument("--metrics_dir", type=str, default="")
     p.add_argument("--csv_dir", type=str, default="")
@@ -406,6 +407,9 @@ def parse_args() -> Namespace:
     p.add_argument("--budget", type=int, default=-1)
     p.add_argument("--mix_alpha", type=float, default=0.07)
     p.add_argument("--profiling", action="store_true", help="Enable detailed profiling of compression operations")
+    
+    # dataset_name and dataset_dir could not be both empty or full
+    
     return p.parse_args()
 
 if __name__ == "__main__":

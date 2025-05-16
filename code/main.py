@@ -36,7 +36,19 @@ import json
 from kv_cache import KV_Cache, RKV, SnapKV
 from datasets import load_dataset
 
-prefix='''You are solving mathematics problems.
+prefix_math='''You are solving mathematics problems.
+
+Please think step by step.
+
+Important: Always end your solution with the final answer in this format:
+
+\\[
+\\boxed{your_answer_here}
+\\]
+
+The entire answer should be contained completely within the \\boxed{} command.'''
+
+prefix_gpqa='''You are solving science problems.
 
 Please think step by step.
 
@@ -258,7 +270,10 @@ def parse_args() -> Namespace:
     p = ArgumentParser()
     p.add_argument("--model_name", type=str, default="/tmp/zefan/models/")
     p.add_argument("--model_family", type=str, default="llama")
-    p.add_argument("--dataset_name", type=str, default="/tmp/zefan/datasets/MATH-500")
+    p.add_argument("--dataset", type=str, default="")
+    # p.add_argument("--dataset_type", type=str, default="")
+    # p.add_argument("--dataset_name", type=str, default="")
+    # p.add_argument("--dataset_dir", type=str, default="")
     p.add_argument("--output_dir", type=str, default="")
     p.add_argument("--bsz", type=int, default=5)
     p.add_argument("--max_length", type=int, default=32000)
@@ -273,6 +288,7 @@ def parse_args() -> Namespace:
 
 if __name__ == "__main__":
     args = parse_args()
+    # assert (args.dataset_name == "" and args.dataset_dir != "") or (args.dataset_name != "" and args.dataset_dir == ""), "dataset_name and dataset_dir cannot be both empty or both specified"
     seed = args.seed
     torch.manual_seed(seed)
     torch.cuda.manual_seed(seed)
@@ -281,12 +297,28 @@ if __name__ == "__main__":
     bsz = args.bsz
     template=model2template[args.model_family]
     engine = StaticEngine(model_name=args.model_name, model_family=args.model_family, output_dir=args.output_dir, attn_mode=args.method, max_len=args.max_length, batch_size=bsz, budget=args.budget, mix_alpha=args.mix_alpha)
-    # dataset = load_dataset(args.dataset_name, split="test")
-    dataset = []
-    with open(args.dataset_name, "r") as f:
-        for line in f.readlines():
-            dataset.append(json.loads(line.strip()))
+    
+    if "/mnt/" in args.dataset:
+        dataset = []
+        with open(args.dataset_name, "r") as f:
+            for line in f.readlines():
+                dataset.append(json.loads(line.strip()))
+    elif args.dataset in ["gpqa", "math", "aime24"]:
+        name2id = {
+            "gpqa": "hendrydong/gpqa_diamond",
+            "math": "HuggingFaceH4/MATH-500",
+            "aime24": "hendrydong/aime24",
+            "aime25": "TIGER-Lab/AIME25"
+        }
+        dataset = load_dataset(name2id[args.dataset], split="test")
+    
     tokenized_prompts = []
+    
+    if "gpqa" in args.dataset: prefix = prefix_gpqa
+    elif "aime" in args.dataset: prefix = prefix_math
+    elif "math" in args.dataset: prefix = prefix_math
+    else: raise ValueError(f"{args.dataset_name} is not supported.")
+    
     for i in range(min(args.max_samples, len(dataset))):
         input_text = template.format(ctx=prefix + dataset[i]['problem'])
         input_ids = engine.tokenizer.encode(input_text, return_tensors="pt", add_special_tokens=False)

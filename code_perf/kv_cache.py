@@ -403,23 +403,23 @@ class SnapKV:
         self.evict_graph_launch = self._init_evict_graph()
         self.eviction_pos = self.budget + self.buffer
 
-    def cal_similarity(self, k):
-        num_heads = k.shape[0]
-        k_norm = k / (k.norm(dim=-1, keepdim=True) + 1e-8)
-        similarity_cos = torch.matmul(k_norm, k_norm.transpose(-1, -2))
-        num_heads, seq_len, _ = similarity_cos.shape
-        mask = torch.eye(seq_len, dtype=torch.bool, device=similarity_cos.device)
-        mask = mask.unsqueeze(0).expand(num_heads, -1, -1) 
-        similarity_cos.masked_fill_(mask, 0.0)
-        similarity_mask = similarity_cos > self.threshold
-        idx = torch.arange(similarity_mask.size(-1), device=similarity_mask.device)
-        zeros_ = torch.zeros_like(similarity_mask)
-        indices = torch.where(similarity_mask, idx, zeros_)
-        similarity_retain = torch.max(indices, dim=-1)[0]
-        batch_idx = torch.arange(num_heads, device=similarity_retain.device).unsqueeze(1).repeat(1, similarity_retain.size(1))
-        seq_idx = torch.arange(similarity_retain.size(1), device=similarity_retain.device).unsqueeze(0).repeat(num_heads, 1)
-        similarity_cos[batch_idx, seq_idx, similarity_retain].zero_()
-        return similarity_cos.mean(dim=1).softmax(dim=-1)
+    # def cal_similarity(self, k):
+    #     num_heads = k.shape[0]
+    #     k_norm = k / (k.norm(dim=-1, keepdim=True) + 1e-8)
+    #     similarity_cos = torch.matmul(k_norm, k_norm.transpose(-1, -2))
+    #     num_heads, seq_len, _ = similarity_cos.shape
+    #     mask = torch.eye(seq_len, dtype=torch.bool, device=similarity_cos.device)
+    #     mask = mask.unsqueeze(0).expand(num_heads, -1, -1) 
+    #     similarity_cos.masked_fill_(mask, 0.0)
+    #     similarity_mask = similarity_cos > self.threshold
+    #     idx = torch.arange(similarity_mask.size(-1), device=similarity_mask.device)
+    #     zeros_ = torch.zeros_like(similarity_mask)
+    #     indices = torch.where(similarity_mask, idx, zeros_)
+    #     similarity_retain = torch.max(indices, dim=-1)[0]
+    #     batch_idx = torch.arange(num_heads, device=similarity_retain.device).unsqueeze(1).repeat(1, similarity_retain.size(1))
+    #     seq_idx = torch.arange(similarity_retain.size(1), device=similarity_retain.device).unsqueeze(0).repeat(num_heads, 1)
+    #     similarity_cos[batch_idx, seq_idx, similarity_retain].zero_()
+    #     return similarity_cos.mean(dim=1).softmax(dim=-1)
 
     def evict_one_seq(self, key_states: torch.Tensor, value_states: torch.Tensor, query_states: torch.Tensor):
         query_states = query_states.view(self.kv_heads, self.kv_groups, self.window_size, -1)
@@ -427,7 +427,7 @@ class SnapKV:
         attn = attn.max(dim=1).values / self.head_dim_tensor
         attn = attn.softmax(dim=-1, dtype=torch.float32).mean(dim=-2).to(self.dtype)
         attn = F.max_pool1d(attn, kernel_size=self.kernel_size, padding=self.kernel_size // 2, stride=1)
-        red_score = self.cal_similarity(key_states)[:, : -self.window_size]
+        # red_score = self.cal_similarity(key_states)[:, : -self.window_size]
         # final_score = attn * self.mix_alpha - red_score * (1 - self.mix_alpha)
         final_score = attn
         indices = final_score.topk(self.budget - self.window_size, dim=-1).indices
