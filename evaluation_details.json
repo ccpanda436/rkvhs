@@ -1,0 +1,1809 @@
+{
+  "summary": {
+    "total_samples": 300,
+    "correct_count": 266,
+    "accuracy": 0.8866666666666667
+  },
+  "detailed_results": [
+    {
+      "index": 0,
+      "gold_answer": "\\left( 3, \\frac{\\pi}{2} \\right)",
+      "predicted_answer": "\\left(3, \\frac{\\pi}{2}\\right)",
+      "is_correct": true
+    },
+    {
+      "index": 1,
+      "gold_answer": "p - q",
+      "predicted_answer": "p - q",
+      "is_correct": true
+    },
+    {
+      "index": 2,
+      "gold_answer": "\\frac{14}{3}",
+      "predicted_answer": "\\frac{14}{3}",
+      "is_correct": true
+    },
+    {
+      "index": 3,
+      "gold_answer": "9",
+      "predicted_answer": "9",
+      "is_correct": true
+    },
+    {
+      "index": 4,
+      "gold_answer": "\\text{Evelyn}",
+      "predicted_answer": "Evelyn",
+      "is_correct": false
+    },
+    {
+      "index": 5,
+      "gold_answer": "42",
+      "predicted_answer": "42",
+      "is_correct": true
+    },
+    {
+      "index": 6,
+      "gold_answer": "27",
+      "predicted_answer": "27",
+      "is_correct": true
+    },
+    {
+      "index": 7,
+      "gold_answer": "90^\\circ",
+      "predicted_answer": "90",
+      "is_correct": true
+    },
+    {
+      "index": 8,
+      "gold_answer": "3\\sqrt{13}",
+      "predicted_answer": "3\\sqrt{13}",
+      "is_correct": true
+    },
+    {
+      "index": 9,
+      "gold_answer": "4",
+      "predicted_answer": "",
+      "is_correct": false
+    },
+    {
+      "index": 10,
+      "gold_answer": "2220",
+      "predicted_answer": "2220",
+      "is_correct": true
+    },
+    {
+      "index": 11,
+      "gold_answer": "\\frac{3}{56}",
+      "predicted_answer": "\\dfrac{721}{9}",
+      "is_correct": false
+    },
+    {
+      "index": 12,
+      "gold_answer": "284",
+      "predicted_answer": "284",
+      "is_correct": true
+    },
+    {
+      "index": 13,
+      "gold_answer": "5",
+      "predicted_answer": "5",
+      "is_correct": true
+    },
+    {
+      "index": 14,
+      "gold_answer": "\\sqrt{51}",
+      "predicted_answer": "\\sqrt{51}",
+      "is_correct": true
+    },
+    {
+      "index": 15,
+      "gold_answer": "6 - 5i",
+      "predicted_answer": "6 - 5i",
+      "is_correct": true
+    },
+    {
+      "index": 16,
+      "gold_answer": "-50",
+      "predicted_answer": "-50",
+      "is_correct": true
+    },
+    {
+      "index": 17,
+      "gold_answer": "\\pi",
+      "predicted_answer": "\\pi",
+      "is_correct": true
+    },
+    {
+      "index": 18,
+      "gold_answer": "28",
+      "predicted_answer": "62",
+      "is_correct": false
+    },
+    {
+      "index": 19,
+      "gold_answer": "3",
+      "predicted_answer": "3",
+      "is_correct": true
+    },
+    {
+      "index": 20,
+      "gold_answer": "6+9i",
+      "predicted_answer": "6 + 9i",
+      "is_correct": true
+    },
+    {
+      "index": 21,
+      "gold_answer": "13535",
+      "predicted_answer": "13535",
+      "is_correct": true
+    },
+    {
+      "index": 22,
+      "gold_answer": "5",
+      "predicted_answer": "5",
+      "is_correct": true
+    },
+    {
+      "index": 23,
+      "gold_answer": "x=5",
+      "predicted_answer": "5",
+      "is_correct": true
+    },
+    {
+      "index": 24,
+      "gold_answer": "10",
+      "predicted_answer": "10",
+      "is_correct": true
+    },
+    {
+      "index": 25,
+      "gold_answer": "1,-2",
+      "predicted_answer": "-2, 1",
+      "is_correct": false
+    },
+    {
+      "index": 26,
+      "gold_answer": "144",
+      "predicted_answer": "144",
+      "is_correct": true
+    },
+    {
+      "index": 27,
+      "gold_answer": "78",
+      "predicted_answer": "78",
+      "is_correct": true
+    },
+    {
+      "index": 28,
+      "gold_answer": "-2 + 7i",
+      "predicted_answer": "-2 + 7i",
+      "is_correct": true
+    },
+    {
+      "index": 29,
+      "gold_answer": "225",
+      "predicted_answer": "225",
+      "is_correct": true
+    },
+    {
+      "index": 30,
+      "gold_answer": "52_8",
+      "predicted_answer": "52",
+      "is_correct": false
+    },
+    {
+      "index": 31,
+      "gold_answer": "11\\sqrt2",
+      "predicted_answer": "11\\sqrt{2}",
+      "is_correct": true
+    },
+    {
+      "index": 32,
+      "gold_answer": "720",
+      "predicted_answer": "720",
+      "is_correct": true
+    },
+    {
+      "index": 33,
+      "gold_answer": "\\frac{243}{625}",
+      "predicted_answer": "\\dfrac{243}{625}",
+      "is_correct": true
+    },
+    {
+      "index": 34,
+      "gold_answer": "-125",
+      "predicted_answer": "-125",
+      "is_correct": true
+    },
+    {
+      "index": 35,
+      "gold_answer": "3",
+      "predicted_answer": "3",
+      "is_correct": true
+    },
+    {
+      "index": 36,
+      "gold_answer": "3, 5, 7",
+      "predicted_answer": "3, 5, 7",
+      "is_correct": true
+    },
+    {
+      "index": 37,
+      "gold_answer": "72",
+      "predicted_answer": "72",
+      "is_correct": true
+    },
+    {
+      "index": 38,
+      "gold_answer": "2000",
+      "predicted_answer": "2000",
+      "is_correct": true
+    },
+    {
+      "index": 39,
+      "gold_answer": "23",
+      "predicted_answer": "23",
+      "is_correct": true
+    },
+    {
+      "index": 40,
+      "gold_answer": "12",
+      "predicted_answer": "12",
+      "is_correct": true
+    },
+    {
+      "index": 41,
+      "gold_answer": "17",
+      "predicted_answer": "17",
+      "is_correct": true
+    },
+    {
+      "index": 42,
+      "gold_answer": "4",
+      "predicted_answer": "4",
+      "is_correct": true
+    },
+    {
+      "index": 43,
+      "gold_answer": "70 \\sqrt{2}",
+      "predicted_answer": "",
+      "is_correct": false
+    },
+    {
+      "index": 44,
+      "gold_answer": "1.25",
+      "predicted_answer": "1.25",
+      "is_correct": true
+    },
+    {
+      "index": 45,
+      "gold_answer": "2",
+      "predicted_answer": "2",
+      "is_correct": true
+    },
+    {
+      "index": 46,
+      "gold_answer": "6",
+      "predicted_answer": "6",
+      "is_correct": true
+    },
+    {
+      "index": 47,
+      "gold_answer": "5",
+      "predicted_answer": "5",
+      "is_correct": true
+    },
+    {
+      "index": 48,
+      "gold_answer": "\\frac{3}{2}",
+      "predicted_answer": "\\frac{3}{2}",
+      "is_correct": true
+    },
+    {
+      "index": 49,
+      "gold_answer": "83",
+      "predicted_answer": "83",
+      "is_correct": true
+    },
+    {
+      "index": 50,
+      "gold_answer": "203",
+      "predicted_answer": "203",
+      "is_correct": true
+    },
+    {
+      "index": 51,
+      "gold_answer": "x^5 - x^4 + x^3 - x^2 + x - 1",
+      "predicted_answer": "x^5 - x^4 + x^3 - x^2 + x - 1",
+      "is_correct": true
+    },
+    {
+      "index": 52,
+      "gold_answer": "12",
+      "predicted_answer": "12",
+      "is_correct": true
+    },
+    {
+      "index": 53,
+      "gold_answer": "-\\frac{\\pi}{6}",
+      "predicted_answer": "-\\frac{\\pi}{6}",
+      "is_correct": true
+    },
+    {
+      "index": 54,
+      "gold_answer": "0.15",
+      "predicted_answer": "0.15",
+      "is_correct": true
+    },
+    {
+      "index": 55,
+      "gold_answer": "3",
+      "predicted_answer": "3",
+      "is_correct": true
+    },
+    {
+      "index": 56,
+      "gold_answer": "11",
+      "predicted_answer": "11",
+      "is_correct": true
+    },
+    {
+      "index": 57,
+      "gold_answer": "16",
+      "predicted_answer": "16",
+      "is_correct": true
+    },
+    {
+      "index": 58,
+      "gold_answer": "9901",
+      "predicted_answer": "9901",
+      "is_correct": true
+    },
+    {
+      "index": 59,
+      "gold_answer": "5",
+      "predicted_answer": "5",
+      "is_correct": true
+    },
+    {
+      "index": 60,
+      "gold_answer": "(6,31,-1)",
+      "predicted_answer": "(6, 31, -1)",
+      "is_correct": true
+    },
+    {
+      "index": 61,
+      "gold_answer": "-256",
+      "predicted_answer": "-256",
+      "is_correct": true
+    },
+    {
+      "index": 62,
+      "gold_answer": "4",
+      "predicted_answer": "4",
+      "is_correct": true
+    },
+    {
+      "index": 63,
+      "gold_answer": "10",
+      "predicted_answer": "10",
+      "is_correct": true
+    },
+    {
+      "index": 64,
+      "gold_answer": "\\frac{35}{64}",
+      "predicted_answer": "\\dfrac{35}{64}",
+      "is_correct": true
+    },
+    {
+      "index": 65,
+      "gold_answer": "1",
+      "predicted_answer": "1",
+      "is_correct": true
+    },
+    {
+      "index": 66,
+      "gold_answer": "x^3+3x-6",
+      "predicted_answer": "x^3 + 3x - 6",
+      "is_correct": true
+    },
+    {
+      "index": 67,
+      "gold_answer": "10",
+      "predicted_answer": "10",
+      "is_correct": true
+    },
+    {
+      "index": 68,
+      "gold_answer": "46",
+      "predicted_answer": "46",
+      "is_correct": true
+    },
+    {
+      "index": 69,
+      "gold_answer": "-1",
+      "predicted_answer": "-1",
+      "is_correct": true
+    },
+    {
+      "index": 70,
+      "gold_answer": "40_9",
+      "predicted_answer": "40_9",
+      "is_correct": true
+    },
+    {
+      "index": 71,
+      "gold_answer": "2516_8",
+      "predicted_answer": "2516",
+      "is_correct": false
+    },
+    {
+      "index": 72,
+      "gold_answer": "3",
+      "predicted_answer": "3",
+      "is_correct": true
+    },
+    {
+      "index": 73,
+      "gold_answer": "\\frac{3\\sqrt{3}}{4}",
+      "predicted_answer": "\\dfrac{3\\sqrt{3}}{4}",
+      "is_correct": true
+    },
+    {
+      "index": 74,
+      "gold_answer": "\\cot x",
+      "predicted_answer": "\\cot x",
+      "is_correct": true
+    },
+    {
+      "index": 75,
+      "gold_answer": "\\frac{11}{36}",
+      "predicted_answer": "\\dfrac{11}{36}",
+      "is_correct": true
+    },
+    {
+      "index": 76,
+      "gold_answer": "0",
+      "predicted_answer": "0",
+      "is_correct": true
+    },
+    {
+      "index": 77,
+      "gold_answer": "4",
+      "predicted_answer": "4",
+      "is_correct": true
+    },
+    {
+      "index": 78,
+      "gold_answer": "(-2,1)",
+      "predicted_answer": "(-2, 1)",
+      "is_correct": true
+    },
+    {
+      "index": 79,
+      "gold_answer": "2",
+      "predicted_answer": "2",
+      "is_correct": true
+    },
+    {
+      "index": 80,
+      "gold_answer": "501",
+      "predicted_answer": "501",
+      "is_correct": true
+    },
+    {
+      "index": 81,
+      "gold_answer": "3",
+      "predicted_answer": "3",
+      "is_correct": true
+    },
+    {
+      "index": 82,
+      "gold_answer": "\\frac{3}{2}",
+      "predicted_answer": "\\dfrac{3}{2}",
+      "is_correct": true
+    },
+    {
+      "index": 83,
+      "gold_answer": "2",
+      "predicted_answer": "2",
+      "is_correct": true
+    },
+    {
+      "index": 84,
+      "gold_answer": "-1",
+      "predicted_answer": "-1",
+      "is_correct": true
+    },
+    {
+      "index": 85,
+      "gold_answer": "\\sqrt{5}",
+      "predicted_answer": "\\sqrt{5}",
+      "is_correct": true
+    },
+    {
+      "index": 86,
+      "gold_answer": "240",
+      "predicted_answer": "240",
+      "is_correct": true
+    },
+    {
+      "index": 87,
+      "gold_answer": "1",
+      "predicted_answer": "1",
+      "is_correct": true
+    },
+    {
+      "index": 88,
+      "gold_answer": "2",
+      "predicted_answer": "2",
+      "is_correct": true
+    },
+    {
+      "index": 89,
+      "gold_answer": "21",
+      "predicted_answer": "21",
+      "is_correct": true
+    },
+    {
+      "index": 90,
+      "gold_answer": "\\frac{3}{2}",
+      "predicted_answer": "\\frac{3}{2}",
+      "is_correct": true
+    },
+    {
+      "index": 91,
+      "gold_answer": "1",
+      "predicted_answer": "1",
+      "is_correct": true
+    },
+    {
+      "index": 92,
+      "gold_answer": "\\frac{448}{15625}",
+      "predicted_answer": "\\dfrac{448}{15625}",
+      "is_correct": true
+    },
+    {
+      "index": 93,
+      "gold_answer": "33",
+      "predicted_answer": "33",
+      "is_correct": true
+    },
+    {
+      "index": 94,
+      "gold_answer": "80",
+      "predicted_answer": "130",
+      "is_correct": false
+    },
+    {
+      "index": 95,
+      "gold_answer": "-4",
+      "predicted_answer": "-4",
+      "is_correct": true
+    },
+    {
+      "index": 96,
+      "gold_answer": "1 \\pm \\sqrt{19}",
+      "predicted_answer": "1 + \\sqrt{19}",
+      "is_correct": false
+    },
+    {
+      "index": 97,
+      "gold_answer": "\\text{east}",
+      "predicted_answer": "\\text{East}",
+      "is_correct": false
+    },
+    {
+      "index": 98,
+      "gold_answer": "2k+2",
+      "predicted_answer": "2k + 2",
+      "is_correct": true
+    },
+    {
+      "index": 99,
+      "gold_answer": "\\begin{pmatrix} -1/3 \\\\ 2/3 \\\\ 5/3 \\end{pmatrix}",
+      "predicted_answer": "\\begin{pmatrix} -\\frac{1}{3} \\\\ \\frac{2}{3} \\\\ \\frac{5}{3} \\end{pmatrix}",
+      "is_correct": false
+    },
+    {
+      "index": 100,
+      "gold_answer": "145^\\circ",
+      "predicted_answer": "145",
+      "is_correct": true
+    },
+    {
+      "index": 101,
+      "gold_answer": "850",
+      "predicted_answer": "850",
+      "is_correct": true
+    },
+    {
+      "index": 102,
+      "gold_answer": "(a+5)(b+2)",
+      "predicted_answer": "(a + 5)(b + 2)",
+      "is_correct": true
+    },
+    {
+      "index": 103,
+      "gold_answer": "(3,4]",
+      "predicted_answer": "",
+      "is_correct": false
+    },
+    {
+      "index": 104,
+      "gold_answer": "40",
+      "predicted_answer": "40",
+      "is_correct": true
+    },
+    {
+      "index": 105,
+      "gold_answer": "29",
+      "predicted_answer": "29",
+      "is_correct": true
+    },
+    {
+      "index": 106,
+      "gold_answer": "\\frac43",
+      "predicted_answer": "\\frac{4}{3}",
+      "is_correct": true
+    },
+    {
+      "index": 107,
+      "gold_answer": "9",
+      "predicted_answer": "9",
+      "is_correct": true
+    },
+    {
+      "index": 108,
+      "gold_answer": "2",
+      "predicted_answer": "2",
+      "is_correct": true
+    },
+    {
+      "index": 109,
+      "gold_answer": "120^\\circ",
+      "predicted_answer": "120",
+      "is_correct": true
+    },
+    {
+      "index": 110,
+      "gold_answer": "504",
+      "predicted_answer": "504",
+      "is_correct": true
+    },
+    {
+      "index": 111,
+      "gold_answer": "210",
+      "predicted_answer": "210",
+      "is_correct": true
+    },
+    {
+      "index": 112,
+      "gold_answer": "13",
+      "predicted_answer": "13",
+      "is_correct": true
+    },
+    {
+      "index": 113,
+      "gold_answer": "8000",
+      "predicted_answer": "8000",
+      "is_correct": true
+    },
+    {
+      "index": 114,
+      "gold_answer": "-5",
+      "predicted_answer": "-5",
+      "is_correct": true
+    },
+    {
+      "index": 115,
+      "gold_answer": "1260",
+      "predicted_answer": "1260",
+      "is_correct": true
+    },
+    {
+      "index": 116,
+      "gold_answer": "2",
+      "predicted_answer": "2",
+      "is_correct": true
+    },
+    {
+      "index": 117,
+      "gold_answer": "3",
+      "predicted_answer": "3",
+      "is_correct": true
+    },
+    {
+      "index": 118,
+      "gold_answer": "81",
+      "predicted_answer": "81",
+      "is_correct": true
+    },
+    {
+      "index": 119,
+      "gold_answer": "-9",
+      "predicted_answer": "-9",
+      "is_correct": true
+    },
+    {
+      "index": 120,
+      "gold_answer": "\\text{even}",
+      "predicted_answer": "\\text{even}",
+      "is_correct": true
+    },
+    {
+      "index": 121,
+      "gold_answer": "6",
+      "predicted_answer": "your_answer_here",
+      "is_correct": false
+    },
+    {
+      "index": 122,
+      "gold_answer": "9",
+      "predicted_answer": "9",
+      "is_correct": true
+    },
+    {
+      "index": 123,
+      "gold_answer": "8",
+      "predicted_answer": "8",
+      "is_correct": true
+    },
+    {
+      "index": 124,
+      "gold_answer": "\\frac{11}{2}",
+      "predicted_answer": "\\frac{11}{2}",
+      "is_correct": true
+    },
+    {
+      "index": 125,
+      "gold_answer": "-3",
+      "predicted_answer": "-3",
+      "is_correct": true
+    },
+    {
+      "index": 126,
+      "gold_answer": "1+274i",
+      "predicted_answer": "1 + 274i",
+      "is_correct": true
+    },
+    {
+      "index": 127,
+      "gold_answer": "4210_{5}",
+      "predicted_answer": "4210",
+      "is_correct": false
+    },
+    {
+      "index": 128,
+      "gold_answer": "36",
+      "predicted_answer": "36",
+      "is_correct": true
+    },
+    {
+      "index": 129,
+      "gold_answer": "\\frac{3840}{289}",
+      "predicted_answer": "\\frac{3840}{289}",
+      "is_correct": true
+    },
+    {
+      "index": 130,
+      "gold_answer": "13",
+      "predicted_answer": "13",
+      "is_correct": true
+    },
+    {
+      "index": 131,
+      "gold_answer": "8",
+      "predicted_answer": "8",
+      "is_correct": true
+    },
+    {
+      "index": 132,
+      "gold_answer": "4",
+      "predicted_answer": "4",
+      "is_correct": true
+    },
+    {
+      "index": 133,
+      "gold_answer": "120",
+      "predicted_answer": "120",
+      "is_correct": true
+    },
+    {
+      "index": 134,
+      "gold_answer": "16",
+      "predicted_answer": "16",
+      "is_correct": true
+    },
+    {
+      "index": 135,
+      "gold_answer": "9",
+      "predicted_answer": "9",
+      "is_correct": true
+    },
+    {
+      "index": 136,
+      "gold_answer": "64",
+      "predicted_answer": "64",
+      "is_correct": true
+    },
+    {
+      "index": 137,
+      "gold_answer": "204_5",
+      "predicted_answer": "204",
+      "is_correct": false
+    },
+    {
+      "index": 138,
+      "gold_answer": "\\frac{1}{3}",
+      "predicted_answer": "\\dfrac{1}{3}",
+      "is_correct": true
+    },
+    {
+      "index": 139,
+      "gold_answer": "1",
+      "predicted_answer": "1",
+      "is_correct": true
+    },
+    {
+      "index": 140,
+      "gold_answer": "13",
+      "predicted_answer": "13",
+      "is_correct": true
+    },
+    {
+      "index": 141,
+      "gold_answer": "2",
+      "predicted_answer": "2",
+      "is_correct": true
+    },
+    {
+      "index": 142,
+      "gold_answer": "28800",
+      "predicted_answer": "28800",
+      "is_correct": true
+    },
+    {
+      "index": 143,
+      "gold_answer": "3 \\sqrt{5}",
+      "predicted_answer": "3\\sqrt{5}",
+      "is_correct": true
+    },
+    {
+      "index": 144,
+      "gold_answer": "(15,-29)",
+      "predicted_answer": "(15, -29)",
+      "is_correct": true
+    },
+    {
+      "index": 145,
+      "gold_answer": "-2",
+      "predicted_answer": "-2",
+      "is_correct": true
+    },
+    {
+      "index": 146,
+      "gold_answer": "\\frac{\\sqrt{3}}{3}",
+      "predicted_answer": "\\frac{\\sqrt{3}}{3}",
+      "is_correct": true
+    },
+    {
+      "index": 147,
+      "gold_answer": "16",
+      "predicted_answer": "16",
+      "is_correct": true
+    },
+    {
+      "index": 148,
+      "gold_answer": "11",
+      "predicted_answer": "11",
+      "is_correct": true
+    },
+    {
+      "index": 149,
+      "gold_answer": "49",
+      "predicted_answer": "49",
+      "is_correct": true
+    },
+    {
+      "index": 150,
+      "gold_answer": "1",
+      "predicted_answer": "1",
+      "is_correct": true
+    },
+    {
+      "index": 151,
+      "gold_answer": "144",
+      "predicted_answer": "144",
+      "is_correct": true
+    },
+    {
+      "index": 152,
+      "gold_answer": "8",
+      "predicted_answer": "8",
+      "is_correct": true
+    },
+    {
+      "index": 153,
+      "gold_answer": "\\frac{2}{21}",
+      "predicted_answer": "\\dfrac{2}{21}",
+      "is_correct": true
+    },
+    {
+      "index": 154,
+      "gold_answer": "2\\sqrt{113}",
+      "predicted_answer": "",
+      "is_correct": false
+    },
+    {
+      "index": 155,
+      "gold_answer": "\\frac{1}{4}",
+      "predicted_answer": "\\frac{1}{4}",
+      "is_correct": true
+    },
+    {
+      "index": 156,
+      "gold_answer": "30^\\circ",
+      "predicted_answer": "30",
+      "is_correct": true
+    },
+    {
+      "index": 157,
+      "gold_answer": "\\frac65",
+      "predicted_answer": "\\dfrac{6}{5}",
+      "is_correct": true
+    },
+    {
+      "index": 158,
+      "gold_answer": "2107",
+      "predicted_answer": "2107",
+      "is_correct": true
+    },
+    {
+      "index": 159,
+      "gold_answer": "3.21",
+      "predicted_answer": "3.21",
+      "is_correct": true
+    },
+    {
+      "index": 160,
+      "gold_answer": "18",
+      "predicted_answer": "18",
+      "is_correct": true
+    },
+    {
+      "index": 161,
+      "gold_answer": "6",
+      "predicted_answer": "6",
+      "is_correct": true
+    },
+    {
+      "index": 162,
+      "gold_answer": "\\dfrac{17}{50}",
+      "predicted_answer": "\\dfrac{17}{50}",
+      "is_correct": true
+    },
+    {
+      "index": 163,
+      "gold_answer": "-\\frac{35}{9}",
+      "predicted_answer": "-\\dfrac{35}{9}",
+      "is_correct": true
+    },
+    {
+      "index": 164,
+      "gold_answer": "-\\sqrt{3}",
+      "predicted_answer": "-\\sqrt{3}",
+      "is_correct": true
+    },
+    {
+      "index": 165,
+      "gold_answer": "\\frac{4}{9}",
+      "predicted_answer": "\\frac{4}{9}",
+      "is_correct": true
+    },
+    {
+      "index": 166,
+      "gold_answer": "\\frac{270}7\\text{ degrees}",
+      "predicted_answer": "\\dfrac{270}{7}",
+      "is_correct": false
+    },
+    {
+      "index": 167,
+      "gold_answer": "65",
+      "predicted_answer": "65",
+      "is_correct": true
+    },
+    {
+      "index": 168,
+      "gold_answer": "19",
+      "predicted_answer": "19",
+      "is_correct": true
+    },
+    {
+      "index": 169,
+      "gold_answer": "12",
+      "predicted_answer": "12",
+      "is_correct": true
+    },
+    {
+      "index": 170,
+      "gold_answer": "1736",
+      "predicted_answer": "1736",
+      "is_correct": true
+    },
+    {
+      "index": 171,
+      "gold_answer": "\\frac{13}{15}",
+      "predicted_answer": "\\frac{13}{15}",
+      "is_correct": true
+    },
+    {
+      "index": 172,
+      "gold_answer": "350",
+      "predicted_answer": "350",
+      "is_correct": true
+    },
+    {
+      "index": 173,
+      "gold_answer": "4",
+      "predicted_answer": "4",
+      "is_correct": true
+    },
+    {
+      "index": 174,
+      "gold_answer": "2",
+      "predicted_answer": "2",
+      "is_correct": true
+    },
+    {
+      "index": 175,
+      "gold_answer": "3",
+      "predicted_answer": "3",
+      "is_correct": true
+    },
+    {
+      "index": 176,
+      "gold_answer": ".0000672",
+      "predicted_answer": "0.0000672",
+      "is_correct": true
+    },
+    {
+      "index": 177,
+      "gold_answer": "30^\\circ",
+      "predicted_answer": "30",
+      "is_correct": true
+    },
+    {
+      "index": 178,
+      "gold_answer": "60",
+      "predicted_answer": "60",
+      "is_correct": true
+    },
+    {
+      "index": 179,
+      "gold_answer": "5x - 7y + 11z + 4 = 0",
+      "predicted_answer": "5x - 7y + 11z + 4 = 0",
+      "is_correct": true
+    },
+    {
+      "index": 180,
+      "gold_answer": "3",
+      "predicted_answer": "3",
+      "is_correct": true
+    },
+    {
+      "index": 181,
+      "gold_answer": "\\frac{\\sqrt{3}}{3}",
+      "predicted_answer": "\\frac{\\sqrt{3}}{3}",
+      "is_correct": true
+    },
+    {
+      "index": 182,
+      "gold_answer": "1251",
+      "predicted_answer": "1251",
+      "is_correct": true
+    },
+    {
+      "index": 183,
+      "gold_answer": "23",
+      "predicted_answer": "23",
+      "is_correct": true
+    },
+    {
+      "index": 184,
+      "gold_answer": "(2,\\infty)",
+      "predicted_answer": "(2, \\infty)",
+      "is_correct": true
+    },
+    {
+      "index": 185,
+      "gold_answer": "1",
+      "predicted_answer": "1",
+      "is_correct": true
+    },
+    {
+      "index": 186,
+      "gold_answer": "7",
+      "predicted_answer": "7",
+      "is_correct": true
+    },
+    {
+      "index": 187,
+      "gold_answer": "7",
+      "predicted_answer": "7",
+      "is_correct": true
+    },
+    {
+      "index": 188,
+      "gold_answer": "6",
+      "predicted_answer": "6",
+      "is_correct": true
+    },
+    {
+      "index": 189,
+      "gold_answer": "160",
+      "predicted_answer": "160",
+      "is_correct": true
+    },
+    {
+      "index": 190,
+      "gold_answer": "\\frac{13}{18}",
+      "predicted_answer": "\\dfrac{13}{18}",
+      "is_correct": true
+    },
+    {
+      "index": 191,
+      "gold_answer": "0",
+      "predicted_answer": "0",
+      "is_correct": true
+    },
+    {
+      "index": 192,
+      "gold_answer": "30",
+      "predicted_answer": "30",
+      "is_correct": true
+    },
+    {
+      "index": 193,
+      "gold_answer": "4",
+      "predicted_answer": "4",
+      "is_correct": true
+    },
+    {
+      "index": 194,
+      "gold_answer": "\\frac{1}{4}",
+      "predicted_answer": "\\dfrac{1}{4}",
+      "is_correct": true
+    },
+    {
+      "index": 195,
+      "gold_answer": "24",
+      "predicted_answer": "24",
+      "is_correct": true
+    },
+    {
+      "index": 196,
+      "gold_answer": "1600",
+      "predicted_answer": "1600",
+      "is_correct": true
+    },
+    {
+      "index": 197,
+      "gold_answer": "6",
+      "predicted_answer": "6",
+      "is_correct": true
+    },
+    {
+      "index": 198,
+      "gold_answer": "10,\\!080",
+      "predicted_answer": "10080",
+      "is_correct": false
+    },
+    {
+      "index": 199,
+      "gold_answer": "17",
+      "predicted_answer": "17",
+      "is_correct": true
+    },
+    {
+      "index": 200,
+      "gold_answer": "40",
+      "predicted_answer": "40",
+      "is_correct": true
+    },
+    {
+      "index": 201,
+      "gold_answer": "66",
+      "predicted_answer": "66",
+      "is_correct": true
+    },
+    {
+      "index": 202,
+      "gold_answer": "\\frac{2}{3}",
+      "predicted_answer": "\\frac{2}{3}",
+      "is_correct": true
+    },
+    {
+      "index": 203,
+      "gold_answer": "12",
+      "predicted_answer": "12",
+      "is_correct": true
+    },
+    {
+      "index": 204,
+      "gold_answer": "0",
+      "predicted_answer": "",
+      "is_correct": false
+    },
+    {
+      "index": 205,
+      "gold_answer": "\\begin{pmatrix} -2 \\\\ -14 \\\\ -7 \\end{pmatrix}",
+      "predicted_answer": "\\begin{pmatrix} -2 \\\\ -14 \\\\ -7 \\end{pmatrix}",
+      "is_correct": true
+    },
+    {
+      "index": 206,
+      "gold_answer": "\\left( \\frac{3}{2}, -13 \\right)",
+      "predicted_answer": "\\left( \\frac{3}{2}, -13 \\right)",
+      "is_correct": true
+    },
+    {
+      "index": 207,
+      "gold_answer": "28",
+      "predicted_answer": "28",
+      "is_correct": true
+    },
+    {
+      "index": 208,
+      "gold_answer": "1",
+      "predicted_answer": "1",
+      "is_correct": true
+    },
+    {
+      "index": 209,
+      "gold_answer": "16",
+      "predicted_answer": "16",
+      "is_correct": true
+    },
+    {
+      "index": 210,
+      "gold_answer": "10",
+      "predicted_answer": "6",
+      "is_correct": false
+    },
+    {
+      "index": 211,
+      "gold_answer": "5",
+      "predicted_answer": "5",
+      "is_correct": true
+    },
+    {
+      "index": 212,
+      "gold_answer": "56",
+      "predicted_answer": "56",
+      "is_correct": true
+    },
+    {
+      "index": 213,
+      "gold_answer": "2",
+      "predicted_answer": "2",
+      "is_correct": true
+    },
+    {
+      "index": 214,
+      "gold_answer": "110",
+      "predicted_answer": "110",
+      "is_correct": true
+    },
+    {
+      "index": 215,
+      "gold_answer": "2",
+      "predicted_answer": "2",
+      "is_correct": true
+    },
+    {
+      "index": 216,
+      "gold_answer": "6",
+      "predicted_answer": "6",
+      "is_correct": true
+    },
+    {
+      "index": 217,
+      "gold_answer": "11,\\! 111,\\! 111,\\! 100",
+      "predicted_answer": "11111111100",
+      "is_correct": false
+    },
+    {
+      "index": 218,
+      "gold_answer": "(-1,6)",
+      "predicted_answer": "(-1, 6)",
+      "is_correct": true
+    },
+    {
+      "index": 219,
+      "gold_answer": "\\frac{1}{2}",
+      "predicted_answer": "\\dfrac{1}{2}",
+      "is_correct": true
+    },
+    {
+      "index": 220,
+      "gold_answer": "\\frac{16}{27}",
+      "predicted_answer": "\\dfrac{16}{27}",
+      "is_correct": true
+    },
+    {
+      "index": 221,
+      "gold_answer": "900",
+      "predicted_answer": "900",
+      "is_correct": true
+    },
+    {
+      "index": 222,
+      "gold_answer": "54",
+      "predicted_answer": "72",
+      "is_correct": false
+    },
+    {
+      "index": 223,
+      "gold_answer": "14",
+      "predicted_answer": "14",
+      "is_correct": true
+    },
+    {
+      "index": 224,
+      "gold_answer": "\\frac{9}{256}",
+      "predicted_answer": "\\dfrac{9}{256}",
+      "is_correct": true
+    },
+    {
+      "index": 225,
+      "gold_answer": "11",
+      "predicted_answer": "11",
+      "is_correct": true
+    },
+    {
+      "index": 226,
+      "gold_answer": "3",
+      "predicted_answer": "3",
+      "is_correct": true
+    },
+    {
+      "index": 227,
+      "gold_answer": "\\text{(C)}",
+      "predicted_answer": "C",
+      "is_correct": false
+    },
+    {
+      "index": 228,
+      "gold_answer": "288 \\pi",
+      "predicted_answer": "x^2 + y^2 + z^2 = 36",
+      "is_correct": false
+    },
+    {
+      "index": 229,
+      "gold_answer": "90",
+      "predicted_answer": "90",
+      "is_correct": true
+    },
+    {
+      "index": 230,
+      "gold_answer": "\\frac{16}{5}",
+      "predicted_answer": "\\dfrac{16}{5}",
+      "is_correct": true
+    },
+    {
+      "index": 231,
+      "gold_answer": "10",
+      "predicted_answer": "10",
+      "is_correct": true
+    },
+    {
+      "index": 232,
+      "gold_answer": "\\frac{1997}{2}",
+      "predicted_answer": "\\dfrac{1997}{2}",
+      "is_correct": true
+    },
+    {
+      "index": 233,
+      "gold_answer": "30^\\circ",
+      "predicted_answer": "30",
+      "is_correct": true
+    },
+    {
+      "index": 234,
+      "gold_answer": "34",
+      "predicted_answer": "34",
+      "is_correct": true
+    },
+    {
+      "index": 235,
+      "gold_answer": "\\frac 59",
+      "predicted_answer": "\\frac{5}{9}",
+      "is_correct": true
+    },
+    {
+      "index": 236,
+      "gold_answer": "12",
+      "predicted_answer": "12",
+      "is_correct": true
+    },
+    {
+      "index": 237,
+      "gold_answer": "22",
+      "predicted_answer": "22",
+      "is_correct": true
+    },
+    {
+      "index": 238,
+      "gold_answer": "-4",
+      "predicted_answer": "-4",
+      "is_correct": true
+    },
+    {
+      "index": 239,
+      "gold_answer": "16",
+      "predicted_answer": "16",
+      "is_correct": true
+    },
+    {
+      "index": 240,
+      "gold_answer": "116",
+      "predicted_answer": "26",
+      "is_correct": false
+    },
+    {
+      "index": 241,
+      "gold_answer": "17",
+      "predicted_answer": "17",
+      "is_correct": true
+    },
+    {
+      "index": 242,
+      "gold_answer": "\\$32,\\!348",
+      "predicted_answer": "32348",
+      "is_correct": false
+    },
+    {
+      "index": 243,
+      "gold_answer": "3",
+      "predicted_answer": "3",
+      "is_correct": true
+    },
+    {
+      "index": 244,
+      "gold_answer": "8",
+      "predicted_answer": "8",
+      "is_correct": true
+    },
+    {
+      "index": 245,
+      "gold_answer": "-13x+3",
+      "predicted_answer": "-13x + 3",
+      "is_correct": true
+    },
+    {
+      "index": 246,
+      "gold_answer": "8",
+      "predicted_answer": "8",
+      "is_correct": true
+    },
+    {
+      "index": 247,
+      "gold_answer": "\\frac{10}{11}",
+      "predicted_answer": "\\dfrac{10}{11}",
+      "is_correct": true
+    },
+    {
+      "index": 248,
+      "gold_answer": "\\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}",
+      "predicted_answer": "\\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}",
+      "is_correct": true
+    },
+    {
+      "index": 249,
+      "gold_answer": "17",
+      "predicted_answer": "17",
+      "is_correct": true
+    },
+    {
+      "index": 250,
+      "gold_answer": "13",
+      "predicted_answer": "13",
+      "is_correct": true
+    },
+    {
+      "index": 251,
+      "gold_answer": "540",
+      "predicted_answer": "540",
+      "is_correct": true
+    },
+    {
+      "index": 252,
+      "gold_answer": "81",
+      "predicted_answer": "81",
+      "is_correct": true
+    },
+    {
+      "index": 253,
+      "gold_answer": "\\frac{1}{8}",
+      "predicted_answer": "\\frac{1}{8}",
+      "is_correct": true
+    },
+    {
+      "index": 254,
+      "gold_answer": "28",
+      "predicted_answer": "28",
+      "is_correct": true
+    },
+    {
+      "index": 255,
+      "gold_answer": "\\text{(E)}",
+      "predicted_answer": "E",
+      "is_correct": false
+    },
+    {
+      "index": 256,
+      "gold_answer": "\\frac{8}{21}",
+      "predicted_answer": "\\frac{8}{21}",
+      "is_correct": true
+    },
+    {
+      "index": 257,
+      "gold_answer": "864 \\mbox{ inches}^2",
+      "predicted_answer": "864",
+      "is_correct": false
+    },
+    {
+      "index": 258,
+      "gold_answer": "16",
+      "predicted_answer": "16",
+      "is_correct": true
+    },
+    {
+      "index": 259,
+      "gold_answer": "22",
+      "predicted_answer": "22",
+      "is_correct": true
+    },
+    {
+      "index": 260,
+      "gold_answer": "120^\\circ",
+      "predicted_answer": "120",
+      "is_correct": true
+    },
+    {
+      "index": 261,
+      "gold_answer": "76^\\circ",
+      "predicted_answer": "76",
+      "is_correct": true
+    },
+    {
+      "index": 262,
+      "gold_answer": "4",
+      "predicted_answer": "4",
+      "is_correct": true
+    },
+    {
+      "index": 263,
+      "gold_answer": "15",
+      "predicted_answer": "15",
+      "is_correct": true
+    },
+    {
+      "index": 264,
+      "gold_answer": "1\\frac{4}{5}",
+      "predicted_answer": "1\\frac{2}{3}",
+      "is_correct": false
+    },
+    {
+      "index": 265,
+      "gold_answer": "4005",
+      "predicted_answer": "4005",
+      "is_correct": true
+    },
+    {
+      "index": 266,
+      "gold_answer": "\\dfrac{33}{100}",
+      "predicted_answer": "\\dfrac{33}{100}",
+      "is_correct": true
+    },
+    {
+      "index": 267,
+      "gold_answer": "180^\\circ",
+      "predicted_answer": "180",
+      "is_correct": true
+    },
+    {
+      "index": 268,
+      "gold_answer": "1",
+      "predicted_answer": "1",
+      "is_correct": true
+    },
+    {
+      "index": 269,
+      "gold_answer": "6",
+      "predicted_answer": "6",
+      "is_correct": true
+    },
+    {
+      "index": 270,
+      "gold_answer": "10",
+      "predicted_answer": "10",
+      "is_correct": true
+    },
+    {
+      "index": 271,
+      "gold_answer": "333",
+      "predicted_answer": "333",
+      "is_correct": true
+    },
+    {
+      "index": 272,
+      "gold_answer": "1030",
+      "predicted_answer": "1030",
+      "is_correct": true
+    },
+    {
+      "index": 273,
+      "gold_answer": "1250",
+      "predicted_answer": "1250",
+      "is_correct": true
+    },
+    {
+      "index": 274,
+      "gold_answer": "18+2\\pi",
+      "predicted_answer": "18 + 2\\pi",
+      "is_correct": true
+    },
+    {
+      "index": 275,
+      "gold_answer": "7",
+      "predicted_answer": "7",
+      "is_correct": true
+    },
+    {
+      "index": 276,
+      "gold_answer": "11",
+      "predicted_answer": "11",
+      "is_correct": true
+    },
+    {
+      "index": 277,
+      "gold_answer": "\\sqrt{53}",
+      "predicted_answer": "\\sqrt{53}",
+      "is_correct": true
+    },
+    {
+      "index": 278,
+      "gold_answer": "255",
+      "predicted_answer": "255",
+      "is_correct": true
+    },
+    {
+      "index": 279,
+      "gold_answer": "7\\pi",
+      "predicted_answer": "7\\pi",
+      "is_correct": true
+    },
+    {
+      "index": 280,
+      "gold_answer": "8",
+      "predicted_answer": "8",
+      "is_correct": true
+    },
+    {
+      "index": 281,
+      "gold_answer": "36^\\circ",
+      "predicted_answer": "36",
+      "is_correct": true
+    },
+    {
+      "index": 282,
+      "gold_answer": "129",
+      "predicted_answer": "129",
+      "is_correct": true
+    },
+    {
+      "index": 283,
+      "gold_answer": "1",
+      "predicted_answer": "1",
+      "is_correct": true
+    },
+    {
+      "index": 284,
+      "gold_answer": "3 \\pm 2 \\sqrt{2}",
+      "predicted_answer": "3 + 2\\sqrt{2}, 3 - 2\\sqrt{2}, -3 + 2\\sqrt{2}, -3 - 2\\sqrt{2}",
+      "is_correct": false
+    },
+    {
+      "index": 285,
+      "gold_answer": "440",
+      "predicted_answer": "",
+      "is_correct": false
+    },
+    {
+      "index": 286,
+      "gold_answer": "\\frac{17}{21}",
+      "predicted_answer": "",
+      "is_correct": false
+    },
+    {
+      "index": 287,
+      "gold_answer": "36",
+      "predicted_answer": "36",
+      "is_correct": true
+    },
+    {
+      "index": 288,
+      "gold_answer": "7",
+      "predicted_answer": "7",
+      "is_correct": true
+    },
+    {
+      "index": 289,
+      "gold_answer": "16",
+      "predicted_answer": "16",
+      "is_correct": true
+    },
+    {
+      "index": 290,
+      "gold_answer": "4",
+      "predicted_answer": "4",
+      "is_correct": true
+    },
+    {
+      "index": 291,
+      "gold_answer": "63",
+      "predicted_answer": "63",
+      "is_correct": true
+    },
+    {
+      "index": 292,
+      "gold_answer": "898",
+      "predicted_answer": "898",
+      "is_correct": true
+    },
+    {
+      "index": 293,
+      "gold_answer": "\\left(\\frac{3}{5},\\frac{8}{3}\\right]",
+      "predicted_answer": "\\left( \\frac{3}{5}, \\frac{8}{3} \\right]",
+      "is_correct": true
+    },
+    {
+      "index": 294,
+      "gold_answer": "58",
+      "predicted_answer": "58",
+      "is_correct": true
+    },
+    {
+      "index": 295,
+      "gold_answer": "11",
+      "predicted_answer": "11",
+      "is_correct": true
+    },
+    {
+      "index": 296,
+      "gold_answer": "\\text{(B)}",
+      "predicted_answer": "B",
+      "is_correct": false
+    },
+    {
+      "index": 297,
+      "gold_answer": "103",
+      "predicted_answer": "103",
+      "is_correct": true
+    },
+    {
+      "index": 298,
+      "gold_answer": "\\begin{pmatrix} -18 \\\\ -49 \\\\ 96 \\end{pmatrix}",
+      "predicted_answer": "\\begin{pmatrix} -18 \\\\ -49 \\\\ 96 \\end{pmatrix}",
+      "is_correct": true
+    },
+    {
+      "index": 299,
+      "gold_answer": "63",
+      "predicted_answer": "63",
+      "is_correct": true
+    }
+  ]
+}

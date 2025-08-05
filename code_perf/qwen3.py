@@ -24,7 +24,7 @@ import flashinfer
 from transformers import Qwen3ForCausalLM, Qwen3Config
 from transformers.models.qwen3.modeling_qwen3 import Qwen3DecoderLayer
 from flash_attn import flash_attn_with_kvcache
-from kv_cache import KV_Cache, RKV, SnapKV
+from kv_cache import KV_Cache, RKV, SnapKV, MOBAKV
 
 def layer_norm(
     hidden_states: torch.Tensor,
@@ -225,6 +225,7 @@ class Qwen3:
 
         residual = hidden_states
         bsz, q_len, _ = hidden_states.size()
+        print("hidden_states shape:", hidden_states.shape )
         query_states, key_states, value_states = self.pre_attention_compute(
             hidden_states,
             buffer,
@@ -232,8 +233,10 @@ class Qwen3:
             self.num_key_value_heads,
             self.head_dim
         )
-        
+        kvlen = key_states.shape[1]
         if isinstance(kv_cache, KV_Cache):
+            #print("query_states shape:", query_states.shape)
+            print(f"q_len:{q_len} == kv_len:{kvlen}")
             query_states, key_states = self.apply_rotary_pos_emb(query_states, key_states, position_ids)
             k_cache, v_cache, kv_offset = kv_cache.update_kv_cache(key_states, value_states, layer_idx)
             hidden_states = flash_attn_with_kvcache(
@@ -245,6 +248,41 @@ class Qwen3:
                 cache_seqlens=kv_offset,
                 causal=True
             )
+        elif isinstance(kv_cache, MOBAKV):
+            if q_len!=1:
+                print(f"q_len{q_len} == kv_len{kvlen}, prefill phase")
+                print(f"Prefilling KV for layer: {layer_idx}")
+                query_states, key_states = self.apply_rotary_pos_emb(query_states, key_states, position_ids)
+                k_cache,v_cache=kv_cache.prefill_kv_cache(key_states, value_states, layer_idx)
+                self_k_cache, self_v_cache, moba_k_cache, moba_v_cache = kv_cache.collect_kv(layer_idx, query_states)
+                kv_offset = kv_cache.get_kv_len()
+
+                # 将self_k_cache和moba_k_cache拼接得到k_cache，v_cache同理
+                k_cache = torch.cat([self_k_cache, moba_k_cache], dim=2)  # [bsz, num_kv_heads, self_chunk_size + moba_chunk_size, head_dim]
+                v_cache = torch.cat([self_v_cache, moba_v_cache], dim=2)  # [bsz, num_kv_heads, self_chunk_size + moba_chunk_size, head_dim]
+                
+                hidden_states = flash_attn_with_kvcache(
+                    q=query_states.transpose(1, 2),
+                    k_cache=k_cache.transpose(1, 2),
+                    v_cache=v_cache.transpose(1, 2),
+                    k = key_states.transpose(1, 2) if q_len == 1 else None,
+                    v = value_states.transpose(1, 2) if q_len == 1 else None,
+                    cache_seqlens=kv_offset,
+                    causal=True
+                )
+            else:
+                print(f"q_len:{q_len} == kv_len:{kvlen}")
+                query_states, key_states = self.apply_rotary_pos_emb(query_states, key_states, position_ids)
+                k_cache, v_cache, kv_offset = kv_cache.update_kv_cache(key_states, value_states, layer_idx)
+                hidden_states = flash_attn_with_kvcache(
+                    q=query_states.transpose(1, 2),
+                    k_cache=k_cache.transpose(1, 2),
+                    v_cache=v_cache.transpose(1, 2),
+                    k = key_states.transpose(1, 2) if q_len == 1 else None,
+                    v = value_states.transpose(1, 2) if q_len == 1 else None,
+                    cache_seqlens=kv_offset,
+                    causal=True
+                )
         elif isinstance(kv_cache, RKV):
             query_states, key_states = self.apply_rotary_pos_emb(query_states, key_states, position_ids)
             k_cache, v_cache, kv_offset = kv_cache.update_kv_cache(query_states, key_states, value_states, layer_idx)
@@ -276,3 +314,5 @@ class Qwen3:
         hidden_states = self.post_attention_compute(hidden_states, residual, buffer)
         
         return hidden_states
+
+

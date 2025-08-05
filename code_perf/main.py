@@ -32,7 +32,7 @@ from llama import Llama
 from qwen2 import Qwen2
 from qwen3 import Qwen3
 import json
-from kv_cache import KV_Cache, RKV, SnapKV
+from kv_cache import KV_Cache, RKV, SnapKV,MOBAKV
 from datasets import load_dataset
 
 prefix='''You are solving mathematics problems.
@@ -138,6 +138,12 @@ class StaticEngine:
             self.kv_cache.eviction_pos -= 1
             if profiling:
                 self.kv_cache.profiling_enabled = True
+
+        elif self.attn_mode == "moba":
+            print("moba kv cache")
+            self.kv_cache = MOBAKV(
+                self.model.config, batch_size=batch_size, budget=self.budget, mix_alpha=self.mix_alpha
+            )
                 
         else:
             self.kv_cache = KV_Cache(
@@ -210,6 +216,7 @@ class StaticEngine:
             self.out_queue_evict.put(step)
 
     def serve(self, tokenized_prompts):
+        print("serve")
         # Start timing the entire task
         self.task_start_time = time.time()
         
@@ -251,15 +258,21 @@ class StaticEngine:
             
             for j in range(bsz):
                 ret[j].append(next_token[j].item())
+
                 
             done = [False] * bsz
             
+            print("go on")
+            num=0
             while True:
+                #print(f"num:",num)
+                num+=1
                 token_start_time = time.time()
                 
                 self.in_queue.put((0, next_token))
                 token_cpu = next_token.to("cpu")
                 cur_kv_offset = self.kv_cache.get_kv_len().to("cpu")
+        
                 
                 if isinstance(self.kv_cache, RKV) or isinstance(self.kv_cache, SnapKV):
                     self.in_queue_evict.put(0)
@@ -267,6 +280,8 @@ class StaticEngine:
                 for j in range(bsz):
                     if not done[j]:
                         ret[j].append(token_cpu[j].item())
+                        #print(f"cur_kv_offset[j]:", cur_kv_offset[j])
+                        #print("ret[j]:", ret[j])
                         if self.is_eos(token_cpu[j]) or cur_kv_offset[j] == self.model.max_length - 1:
                             cur_kv_offset[j] = 0
                             done[j] = True
@@ -292,6 +307,8 @@ class StaticEngine:
                 if all(done):
                     break
 
+
+            print("go on 1")
             with open(self.output_dir, "a") as f:
                 for j in range(bsz):
                     pred = self.tokenizer.decode(ret[j])
@@ -306,7 +323,8 @@ class StaticEngine:
         # Clean up
         self.stop_event.set()
         self.forward_thread.join()
-        if self.attn_mode != "full":
+        #这个地方moba要另外处理
+        if self.attn_mode != "full" and self.attn_mode != "moba":
             self.stop_event_evict.set()
             self.forward_thread_evict.join()
             

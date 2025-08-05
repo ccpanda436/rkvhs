@@ -25,6 +25,9 @@ from transformers import Qwen3ForCausalLM, Qwen3Config
 from transformers.models.qwen3.modeling_qwen3 import Qwen3DecoderLayer
 from flash_attn import flash_attn_with_kvcache
 from kv_cache import KV_Cache, RKV, SnapKV
+from moba.config import MoBAConfig
+from moba.wrapper import moba_layer
+
 
 def layer_norm(
     hidden_states: torch.Tensor,
@@ -100,7 +103,7 @@ class Qwen3:
         self.hidden_size = self.config.hidden_size
         self.num_heads = self.config.num_attention_heads
         self.head_dim = self.hidden_size // self.num_heads
-        # self.head_dim = self.config.head_dim
+        #self.head_dim = self.config.head_dim
         self.num_key_value_heads = self.config.num_key_value_heads
         self.num_key_value_groups = self.num_heads // self.num_key_value_heads
         self.max_position_embeddings = self.config.max_position_embeddings
@@ -160,6 +163,8 @@ class Qwen3:
         bsz, q_len, _ = hidden_states.size()
         qkv = F.linear(hidden_states, buffer.wqkv)
         query_states, key_states, value_states = qkv.split([buffer.q_size, buffer.kv_size, buffer.kv_size], dim=-1)
+        #print(f"head_dim: {self.head_dim}")  # 检查是否为模型预期的值（如 128）
+        #print(f"num_heads: {self.num_heads}")  # 检查头数是否合理（如 32）
         query_states = layer_norm(query_states.contiguous().view(bsz, q_len, -1, self.head_dim), buffer.q_norm_variance_epsilon, buffer.q_norm_weight).view(bsz, q_len, -1)
         key_states = layer_norm(key_states.contiguous().view(bsz, q_len, -1, self.head_dim), buffer.k_norm_variance_epsilon, buffer.k_norm_weight).view(bsz, q_len, -1)
         return query_states, key_states, value_states.view(value_states.shape[0], -1, self.num_key_value_heads, self.head_dim).transpose(1, 2)
@@ -230,21 +235,37 @@ class Qwen3:
             buffer,
             self.num_heads,
             self.num_key_value_heads,
-            self.head_dim
+            self.config.head_dim
         )
         
         if isinstance(kv_cache, KV_Cache):
             query_states, key_states = self.apply_rotary_pos_emb(query_states, key_states, position_ids)
             k_cache, v_cache, kv_offset = kv_cache.update_kv_cache(key_states, value_states, layer_idx)
-            hidden_states = flash_attn_with_kvcache(
-                q=query_states.transpose(1, 2),
-                k_cache=k_cache.transpose(1, 2),
-                v_cache=v_cache.transpose(1, 2),
-                k = key_states.transpose(1, 2) if q_len == 1 else None,
-                v = value_states.transpose(1, 2) if q_len == 1 else None,
-                cache_seqlens=kv_offset,
-                causal=True
-            )
+            if self.attn_mode == "moba":
+                hidden_states = moba_layer(
+                    q=query_states.transpose(1, 2),
+                    k_cache=k_cache.transpose(1, 2),
+                    v_cache=v_cache.transpose(1, 2),
+                    k=key_states.transpose(1, 2) if q_len == 1 else None,
+                    v=value_states.transpose(1, 2) if q_len == 1 else None,
+                    cache_seqlens=kv_offset,
+                    causal=True,
+                    moba_config=MoBAConfig(
+                        moba_chunk_size=512,
+                        moba_topk=4,
+                    )
+                )
+            elif self.attn_mode == "full":
+                # full attention
+                hidden_states = flash_attn_with_kvcache(
+                    q=query_states.transpose(1, 2),
+                    k_cache=k_cache.transpose(1, 2),
+                    v_cache=v_cache.transpose(1, 2),
+                    k = key_states.transpose(1, 2) if q_len == 1 else None,
+                    v = value_states.transpose(1, 2) if q_len == 1 else None,
+                    cache_seqlens=kv_offset,
+                    causal=True
+                )
         elif isinstance(kv_cache, RKV):
             query_states, key_states = self.apply_rotary_pos_emb(query_states, key_states, position_ids)
             k_cache, v_cache, kv_offset = kv_cache.update_kv_cache(query_states, key_states, value_states, layer_idx)

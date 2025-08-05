@@ -27,9 +27,9 @@ from datetime import datetime
 from argparse import ArgumentParser, Namespace
 import random
 import numpy as np
-from transformers import AutoTokenizer
+from transformers import AutoTokenizer, Qwen3ForCausalLM
 import flashinfer
-from llama import Llama
+from myllama import Llama
 from qwen2 import Qwen2
 from qwen3 import Qwen3
 import json
@@ -60,8 +60,13 @@ Important: Always end your solution with the final answer in this format:
 
 The entire answer should be contained completely within the \\boxed{} command.'''
 
-template="<｜begin▁of▁sentence｜><｜User｜>{ctx}<｜Assistant｜><think>\n"
-template_qwen3="<｜begin▁of▁sentence｜><|im_start|><｜User｜>{ctx}<|im_end|><|im_start|><｜Assistant｜><think>\n"
+template="""<think>
+{ctx}
+</think>"""
+template_qwen3="""<|im_start|>
+{ctx}<|im_end|><|im_start|>
+<think>
+"""
 
 model2template = {
     "llama": template,
@@ -92,12 +97,17 @@ class StaticEngine:
         self.mix_alpha = mix_alpha
         self.attn_mode = attn_mode
         self.device = "cuda:0"
+        # 注册MoBA注意力
+        if attn_mode == "moba":
+            from moba import register_moba, MoBAConfig
+            register_moba(MoBAConfig(moba_chunk_size=512, moba_topk=4))
         if model_family == "llama":
             self.model = Llama(model_name=model_name, attn_mode=attn_mode, max_length=max_len)
         elif model_family == "qwen2":
             self.model = Qwen2(model_name=model_name, attn_mode=attn_mode, max_length=max_len)
         elif model_family == "qwen3":
             self.model = Qwen3(model_name=model_name, attn_mode=attn_mode, max_length=max_len)
+            #self.model=Qwen3ForCausalLM.from_pretrained("Qwen/Qwen3-8B")
         else:
             raise ValueError(f"Unsupported model family: {model_family}")
         self.budget = budget
@@ -110,6 +120,7 @@ class StaticEngine:
         self.forward_thread = threading.Thread(target=self.forward_thread_func)
         self.forward_thread.start()
         if self.attn_mode == "rkv":
+            print("rkv")
             self.evict_stream = torch.get_device_module(self.device).Stream()
             self.in_queue_evict = Queue(maxsize=1)
             self.out_queue_evict = Queue(maxsize=1)
@@ -161,6 +172,10 @@ class StaticEngine:
             graph.replay()
             return logits.clone()
         self.model_launch = run
+        self.prefill_time = 0.0
+        self.prefill_tokens = 0
+        self.decoding_time = 0.0
+        self.decoding_tokens = 0
 
     def get_ctx(self, input_ids: torch.LongTensor):
         input_len = input_ids.size(1)
@@ -202,6 +217,7 @@ class StaticEngine:
             self.out_queue_evict.put(step)
 
     def serve(self, tokenized_prompts):
+        import time
         assert len(tokenized_prompts) % self.bsz == 0
         progress_bar = tqdm(range(len(tokenized_prompts)))
         num_reqs = len(tokenized_prompts)
@@ -224,12 +240,20 @@ class StaticEngine:
             bsz = input_ids.shape[0]
             self.kv_cache.clear()
             self.kv_cache.cache_seqlens = cache_seqlens.to(self.device)
+            # 统计prefill阶段
+            prefill_start = time.time()
             logits = self.model.inference(input_ids=input_ids.to(self.device), position_ids=self.get_ctx(input_ids), kv_cache=self.kv_cache)
+            prefill_end = time.time()
+            prefill_tokens = input_ids.numel()
+            self.prefill_time += (prefill_end - prefill_start)
+            self.prefill_tokens += prefill_tokens
             next_token = sample_token(logits[:, -1, :], temperature=self.temperature, top_p=self.top_p)
             for j in range(bsz):
                 ret[j].append(next_token[j].item())
             done = [False] * bsz
             while True:
+                # 统计decoding阶段
+                decoding_start = time.time()
                 self.in_queue.put((0, next_token))
                 token_cpu = next_token.to("cpu")
                 cur_kv_offset = self.kv_cache.get_kv_len().to("cpu")
@@ -251,10 +275,13 @@ class StaticEngine:
                     self.out_queue_evict.get()
                     self.kv_cache.real_offset *= (cur_kv_offset != 0).to(torch.int32).to(self.device)
                     self.kv_cache.real_offset[self.kv_cache.need_compress] = self.kv_cache.budget
+                decoding_end = time.time()
+                self.decoding_time += (decoding_end - decoding_start)
+                self.decoding_tokens += bsz
                 if all(done):
                     break
             with open(self.output_dir, "a") as f:
-                for j in range(bsz):
+                for j in range(len(batch)):  # 使用实际batch大小而不是bsz
                     pred = self.tokenizer.decode(ret[j])
                     f.write(json.dumps({'pred': pred, "output_len": len(ret[j])}, ensure_ascii=False) + "\n")
 
@@ -264,6 +291,11 @@ class StaticEngine:
             self.stop_event_evict.set()
             self.forward_thread_evict.join()
         progress_bar.close()
+        # 打印吞吐量
+        if self.prefill_time > 0:
+            print(f"Prefill阶段吞吐量: {self.prefill_tokens / self.prefill_time:.2f} tokens/s, 总token数: {self.prefill_tokens}, 总耗时: {self.prefill_time:.2f}s")
+        if self.decoding_time > 0:
+            print(f"Decoding阶段吞吐量: {self.decoding_tokens / self.decoding_time:.2f} tokens/s, 总token数: {self.decoding_tokens}, 总耗时: {self.decoding_time:.2f}s")
 
 
 def parse_args() -> Namespace:
@@ -272,7 +304,7 @@ def parse_args() -> Namespace:
     p.add_argument("--model_family", type=str, default="llama")
     p.add_argument("--dataset", type=str, default="")
     # p.add_argument("--dataset_type", type=str, default="")
-    # p.add_argument("--dataset_name", type=str, default="")
+    p.add_argument("--dataset_name", type=str, default="")
     # p.add_argument("--dataset_dir", type=str, default="")
     p.add_argument("--output_dir", type=str, default="")
     p.add_argument("--bsz", type=int, default=5)
@@ -298,7 +330,7 @@ if __name__ == "__main__":
     template=model2template[args.model_family]
     engine = StaticEngine(model_name=args.model_name, model_family=args.model_family, output_dir=args.output_dir, attn_mode=args.method, max_len=args.max_length, batch_size=bsz, budget=args.budget, mix_alpha=args.mix_alpha)
     
-    if "/mnt/" in args.dataset:
+    if "data/" in args.dataset_name:
         dataset = []
         with open(args.dataset_name, "r") as f:
             for line in f.readlines():
@@ -313,7 +345,7 @@ if __name__ == "__main__":
         dataset = load_dataset(name2id[args.dataset], split="test")
     
     tokenized_prompts = []
-    
+    gold_answers = []
     if "gpqa" in args.dataset: prefix = prefix_gpqa
     elif "aime" in args.dataset: prefix = prefix_math
     elif "math" in args.dataset: prefix = prefix_math
@@ -323,4 +355,35 @@ if __name__ == "__main__":
         input_text = template.format(ctx=prefix + dataset[i]['problem'])
         input_ids = engine.tokenizer.encode(input_text, return_tensors="pt", add_special_tokens=False)
         tokenized_prompts.append(input_ids)
+        # 收集标准答案
+        if 'answer' in dataset[i]:
+            gold_answers.append(str(dataset[i]['answer']).strip())
+        elif 'solution' in dataset[i]:
+            gold_answers.append(str(dataset[i]['solution']).strip())
+        else:
+            gold_answers.append("")
     engine.serve(tokenized_prompts)
+
+    # 评测准确率
+    import re
+    preds = []
+    with open(args.output_dir, "r", encoding="utf-8") as f:
+        for line in f:
+            obj = json.loads(line)
+            pred = obj.get('pred', '')
+            # 提取所有 \boxed{...} 内容
+            matches = re.findall(r"\\boxed\{([^}]*)\}", pred)
+            if matches:
+                # 如果有多个 \boxed{}，取最后一个（通常是最终答案）
+                ans = matches[-1].strip()
+            else:
+                ans = ""
+            preds.append(ans)
+    # 计算准确率
+    correct = 0
+    total = min(len(gold_answers), len(preds))
+    for i in range(total):
+        if preds[i] == gold_answers[i]:
+            correct += 1
+    acc = correct / total if total > 0 else 0.0
+    print(f"准确率: {acc*100:.2f}% ({correct}/{total})")

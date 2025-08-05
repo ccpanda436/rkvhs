@@ -1,10 +1,11 @@
 export CUDA_VISIBLE_DEVICES=0
 
-python3 /tmp/zefan/RKV-HS/code/main.py \
---model_name /tmp/zefan/models/DeepSeek-R1-Distill-Qwen-32B \
---dataset_name /tmp/zefan/RKV-HS/data/math_5/math_0.jsonl \
---model_family qwen \
---output_dir /tmp/zefan/outputs/DeepSeek-R1-Distill-Qwen-32B-fullkv-math-0.jsonl \
+python3 code/main.py \
+--model_name Qwen/Qwen3-8B \
+--dataset_name data/math_5/math_1.jsonl \
+--dataset math \
+--model_family qwen3 \
+--output_dir outputs/DeepSeek-R1-Distill-Qwen-8B-fullkv-math-1.jsonl \
 --method full \
---max_length 16384 \
+--max_length 8192 \
 --bsz 4
